@@ -56,12 +56,13 @@
 
     .site { position: relative; width: 100%; height: 100%; display: grid; grid-template-columns: var(--rail) 1fr; }
     .left-rail {
+      --rail-padding: clamp(34px, 3.5vw, 64px);
       position: relative;
       z-index: 20;
       height: 100vh;
       display: flex;
       flex-direction: column;
-      padding: 31px clamp(34px, 3.5vw, 64px) 34px;
+      padding: 31px var(--rail-padding) 34px;
       color: var(--rail-ink, var(--ink));
       border-right: 1px solid var(--rail-line, rgba(25, 26, 23, .35));
       background: var(--rail-bg, var(--paper));
@@ -342,7 +343,7 @@
 
     @media (max-width: 1120px) {
       :root { --rail: 360px; }
-      .left-rail { padding-right: 38px; padding-left: 38px; }
+      .left-rail { --rail-padding: 38px; }
       .title { font-size: 50px; }
       .nav-list { gap: 18px; }
       .stage-nav { padding-right: 28px; padding-left: 28px; }
@@ -360,8 +361,14 @@
     .home-view { position: absolute; inset: 0; width: 100%; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); grid-template-rows: minmax(0,1fr); padding: 0; background: var(--stage); cursor: default; }
     .home-view img { width: 100%; height: 100%; min-width: 0; min-height: 0; object-fit: cover; }
     .home-view::after { content: ""; position: absolute; inset: 0; pointer-events: none; background: radial-gradient(ellipse at center, rgba(14,12,9,.52), transparent 53%), linear-gradient(0deg, rgba(14,12,9,.65), transparent 25%, transparent 78%, rgba(14,12,9,.5)); }
-    .home-brand { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%, -50%); padding: 20px; background: transparent; cursor: pointer; }
-    .home-brand img { width: clamp(190px, 22vw, 345px); height: auto; filter: drop-shadow(0 3px 15px #141512); }
+    .home-identity { position: absolute; z-index: 2; top: 50%; left: 50%; transform: translate(-50%,-50%); width: min(86%, 920px); text-align: center; pointer-events: none; }
+    .home-identity img { width: clamp(210px, 24vw, 345px); height: auto; margin-inline: auto; filter: drop-shadow(0 3px 15px #141512); }
+    .home-identity h1 { margin: 21px 0 0; color: var(--cream); font: 400 clamp(28px, 4.15vw, 64px)/1.02 var(--serif); letter-spacing: -.035em; text-shadow: 0 2px 18px #090806; }
+    .home-identity h1 span { display: block; margin-top: 6px; font-size: .67em; }
+    .home-brand { position: absolute; z-index: 3; top: 22px; left: clamp(25px, 4vw, 62px); padding: 10px 0; background: transparent; cursor: pointer; color: var(--cream); font: 600 11px/1.4 var(--sans); letter-spacing: .14em; text-transform: uppercase; }
+    .home-learn { position: fixed; z-index: 4; width: 61px; aspect-ratio: 1; display: grid; place-items: center; padding: 7px; border-radius: 50%; background: var(--paper); color: var(--ink); text-align: center; font: 500 9px/1.15 var(--sans); letter-spacing: .08em; pointer-events: none; transform: translate(-50%, -50%); }
+    .home-learn[hidden] { display: none; }
+    @media (hover: hover) and (pointer: fine) { .home-view { cursor: none; } }
     .home-actions { position: absolute; z-index: 2; top: 22px; right: clamp(25px, 4vw, 62px); }
     .home-progress { position: absolute; z-index: 2; left: 50%; bottom: 32px; transform: translateX(-50%); display: flex; gap: 6px; pointer-events: none; }
     .home-progress span { display: block; width: clamp(12px, 1.5vw, 22px); height: 1px; background: rgba(242,239,230,.45); }
@@ -397,7 +404,7 @@
     .study-wordmark { width: clamp(106px, 12vw, 174px); height: auto; }
     .stage-nav { gap: clamp(12px, 2vw, 32px); }
     .stage-nav .nav-list { gap: clamp(12px, 1.8vw, 32px); }
-    .stage-nav :is(.nav-button, .index-button, .quote-button), .home-actions :is(.index-button, .quote-button) { white-space: nowrap; font-size: clamp(10px, 1vw, 14px); font-weight: 600; letter-spacing: .12em; }
+    .stage-nav :is(.nav-button, .index-button, .quote-button), .home-actions :is(.index-button, .quote-button), .home-brand { white-space: nowrap; font-size: clamp(10px, 1vw, 14px); font-weight: 600; letter-spacing: .12em; }
     .stage-nav .nav-button { color: rgba(242,239,230,.81); }
     .stage-nav .nav-button.is-active, .stage-nav .nav-button:hover { color: white; }
     @media (max-width: 1120px) {
@@ -421,6 +428,190 @@
     .project-facts div { padding: 13px 0; border-top: 1px solid rgba(242,239,230,.2); }
     .project-facts dt { margin-bottom: 6px; color: var(--accent); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
     .project-facts dd { margin: 0; font: 17px/1.4 var(--serif); }
+    .services-menu { position: relative; display: flex; align-items: center; flex-shrink: 0; }
+    .services-menu summary {
+      display: grid; place-items: center; width: 24px; height: 30px; list-style: none;
+      color: var(--cream); cursor: pointer;
+    }
+    .services-menu summary::-webkit-details-marker { display: none; }
+    .services-menu summary span {
+      width: 6px; height: 6px; border-right: 1px solid; border-bottom: 1px solid;
+      transform: translateY(-2px) rotate(45deg);
+    }
+    .services-menu details[open] summary span { transform: translateY(1px) rotate(225deg); }
+    .services-menu__choices { position: absolute; z-index: 25; top: 100%; left: 0; min-width: 196px; padding: 6px 0; color: var(--ink); background: var(--paper); border: 1px solid rgba(25,26,23,.2); box-shadow: 0 8px 26px rgba(0,0,0,.25); }
+    .stage-nav .services-menu__choices a { display: block; padding: 10px 14px; color: var(--ink); font: 500 12px/1.3 var(--sans); letter-spacing: .01em; text-transform: none; }
+    .stage-nav .services-menu__choices a:hover, .stage-nav .services-menu__choices a:focus-visible { color: var(--cream); background: #442827; }
+    @media (max-width: 1280px) {
+      .stage-nav { gap: 8px; padding-inline: 12px; }
+      .stage-nav .nav-list, .stage-nav .stage-actions { gap: 8px; }
+      .stage-nav .index-button { gap: 5px; }
+    }
+    .editorial-links { display: grid; gap: 7px 15px; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 24px; }
+    .editorial-links a { display: inline-block; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; font: 600 11px/1.5 var(--sans); }
+    .editorial-links a:hover { color: var(--ink); }
+    .copy-track[data-group="intro"] .title, .copy-track[data-group="services"] .title { font-size: clamp(35px,4vw,68px); }
+    .copy-track:is([data-group="intro"],[data-group="services"]) .title em { color: var(--accent); }
+    .copy-area:has(.copy-track[data-group="services"]) {
+      padding: clamp(34px, 6vh, 66px) 0 clamp(12px, 2.4vh, 30px);
+    }
+    .copy-viewport:has(.copy-track[data-group="services"]) {
+      width: auto; height: 100%; margin-inline-end: calc(-1 * var(--rail-padding)); overflow: clip;
+    }
+    .copy-track[data-group="services"] { height: 100%; }
+    .copy-panel--service {
+      --scrollbar-ink: #777168;
+      display: flex; flex-direction: column; overflow: hidden auto;
+      overscroll-behavior-y: contain; padding: 4px 10px 4px 0;
+      flex-basis: calc(100% - var(--rail-padding)); margin-inline-end: var(--rail-padding);
+    }
+    .copy-panel--service-detail {
+      flex-basis: 100%; margin-inline-end: 0;
+      padding-inline-end: calc(10px + var(--rail-padding));
+    }
+    .copy-track.is-sliding .copy-panel--service, .copy-panel--service[aria-hidden="true"] {
+      --scrollbar-ink: transparent;
+    }
+    .project-story__viewport { --scrollbar-ink: #fff; }
+    .copy-panel--service::-webkit-scrollbar { width: 9px; height: 0; }
+    .project-story__viewport::-webkit-scrollbar { width: 5px; height: 0; }
+    :is(.copy-panel--service, .project-story__viewport)::-webkit-scrollbar-track { background: transparent; }
+    .copy-panel--service::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-ink); background-clip: content-box;
+      border-inline: 4px solid transparent;
+    }
+    .copy-panel--service-detail::-webkit-scrollbar-thumb { border-inline-width: 8px 0; }
+    .project-story__viewport::-webkit-scrollbar-thumb {
+      background: var(--scrollbar-ink); background-clip: content-box;
+      border-inline-start: 4px solid transparent;
+    }
+    @supports not selector(::-webkit-scrollbar) {
+      .copy-panel--service, .project-story__viewport {
+        scrollbar-width: thin; scrollbar-color: var(--scrollbar-ink) transparent;
+      }
+    }
+    .copy-panel--service > :first-child { margin-top: auto; }
+    .copy-panel--service > :last-child { margin-bottom: auto; }
+    .copy-track[data-group="services"] .title { font-size: clamp(34px,3.35vw,59px); }
+    .copy-track[data-group="services"] .editorial-quote {
+      font-size: clamp(27px,2.53vw,45px); font-style: italic; line-height: 1.06; color: var(--ink);
+    }
+    .copy-panel--service .description { max-width: none; margin-top: 18px; }
+    .service-body { margin-top: 18px; font: 17px/1.58 var(--serif); }
+    .service-body p { margin: 0; }
+    .service-body p + p { margin-top: 16px; }
+    .service-scope {
+      margin: 6px 0 24px; padding: 23px 0;
+      border-block: 1px solid rgba(25,26,23,.23);
+    }
+    .service-scope h2 {
+      margin: 0 0 16px;
+      font: 400 clamp(21px,1.75vw,27px)/1.15 var(--serif);
+      letter-spacing: -.018em;
+    }
+    .service-scope ul { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+    .service-scope li { position: relative; padding-inline-start: 23px; }
+    .service-scope li::before {
+      content: ""; position: absolute; inset-inline-start: 0; top: .78em;
+      width: 10px; height: 1px; background: var(--accent);
+    }
+    .slide__media--woven {
+      background:
+        radial-gradient(ellipse at 48% 42%, rgba(186,130,101,.18), transparent 72%),
+        repeating-linear-gradient(87deg, rgba(241,195,156,.065) 0 1px, transparent 1px 4px),
+        repeating-linear-gradient(2deg, rgba(0,0,0,.16) 0 1px, transparent 1px 5px),
+        linear-gradient(145deg, #4b342f, #261d1b 85%);
+    }
+    .home-rail-quote { margin: 0; }
+    .home-rail-quote blockquote { margin: 0; color: var(--ink); font: italic 400 clamp(19px,2vw,33px)/1.19 var(--serif); letter-spacing: -.025em; }
+    .home-rail-quote figcaption { margin-top: 24px; color: var(--accent); font: 600 11px/1.4 var(--sans); letter-spacing: .1em; text-transform: uppercase; }
+    .slide__feature {
+      position: absolute; z-index: 5; inset: 0;
+      display: flex; flex-direction: column;
+      padding: clamp(14px, 2vw, 36px);
+      padding-block-start: clamp(72px, calc(50vh - 120px), 460px);
+      overflow-y: auto; overscroll-behavior-y: contain;
+    }
+    .slide__feature.has-open-card {
+      padding-block-start: clamp(14px, 2vw, 36px);
+    }
+    .slide__feature.has-open-card .principle-cards {
+      margin-block: auto;
+    }
+    .principle-cards {
+      display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); grid-template-rows: auto auto;
+      column-gap: clamp(10px,1.35vw,22px); flex: none; width: min(100%, 1120px); margin: 0 auto;
+    }
+    .principle-card {
+      --card-color: #482e2c;
+      display: grid; grid-row: span 2; grid-template-rows: subgrid; color: var(--cream);
+      filter: drop-shadow(0 14px 20px rgba(0,0,0,.22));
+    }
+    .principle-card:nth-child(2) { --card-color: #283c37; }
+    .principle-card:nth-child(3) { --card-color: #514036; }
+    .principle-card__toggle {
+      position: relative; display: flex; flex-direction: column; width: 100%; text-align: left; cursor: pointer;
+      color: inherit; background: var(--card-color); padding: clamp(13px, 1.35vw, 24px);
+      border-top: 2px solid #f1ad8b;
+    }
+    .principle-card__toggle:hover { background: color-mix(in srgb, var(--card-color), white 5%); }
+    .principle-card__toggle:focus-visible { outline: 2px solid #f1ad8b; outline-offset: -4px; }
+    .principle-card__title {
+      display: block; padding-inline-end: 21px;
+      font: 400 clamp(18px,1.65vw,30px)/1.05 var(--serif); letter-spacing: -.025em;
+    }
+    .principle-card__tagline {
+      display: block; margin-top: 13px; color: #f5d2bf;
+      font: 400 clamp(14px,1.04vw,17px)/1.38 var(--serif);
+    }
+    .principle-card__icon {
+      position: absolute; top: clamp(13px, 1.35vw, 24px); right: clamp(13px, 1.35vw, 24px);
+      width: 13px; height: 13px; color: #f1ad8b;
+    }
+    .principle-card__icon::before, .principle-card__icon::after {
+      content: ""; position: absolute; inset: 6px 0 auto; height: 1px; background: currentColor;
+    }
+    .principle-card__icon::after {
+      transform: rotate(90deg);
+      transition: transform .38s var(--ease), opacity .38s var(--ease);
+    }
+    .principle-card__toggle[aria-expanded="true"] .principle-card__icon::after {
+      transform: rotate(0); opacity: 0;
+    }
+    .principle-card__reveal {
+      display: grid; grid-template-rows: 0fr;
+      opacity: 0; visibility: hidden;
+      transition: grid-template-rows .46s var(--ease), opacity .32s ease, visibility 0s .46s;
+    }
+    .principle-card__toggle[aria-expanded="true"] + .principle-card__reveal {
+      grid-template-rows: 1fr; opacity: 1; visibility: visible;
+      transition: grid-template-rows .46s var(--ease), opacity .36s ease .07s;
+    }
+    .principle-card__reveal { align-self: start; background: var(--card-color); }
+    .principle-card__reveal > div { min-height: 0; overflow: hidden; }
+    @media (prefers-reduced-motion: reduce) {
+      .principle-card .principle-card__toggle + .principle-card__reveal,
+      .principle-card .principle-card__icon::after { transition: none; }
+    }
+    .principle-card p, .principle-card ol { margin: 0; }
+    .principle-card__content {
+      display: grid; gap: .65em; padding: 0 clamp(13px, 1.35vw, 24px) clamp(13px, 1.35vw, 24px);
+      font: 400 clamp(13px,1vw,16px)/1.37 var(--serif);
+    }
+    .principle-card ol { padding-inline-start: 1.15em; }
+    .principle-card li + li { margin-top: .22em; }
+    .copy-panel--principles { display: flex; flex-direction: column; justify-content: center; }
+    .copy-area:has(.copy-panel--principles[aria-hidden="false"]) { padding-block: 0; }
+    .copy-track[data-group="intro"] .description:first-child { margin-top: 0; }
+    @media (max-width: 1280px) {
+      .stage-nav .nav-list, .stage-nav .stage-actions { gap: 7px; }
+      .stage-nav :is(.nav-button, .index-button, .quote-button) { letter-spacing: .09em; }
+    }
+    @media (min-width: 980px) and (max-width: 1120px) {
+      .stage-nav { padding-inline: 10px; }
+      .stage-nav .nav-list, .stage-nav .stage-actions { gap: 6px; }
+      .stage-nav :is(.nav-button, .index-button, .quote-button) { letter-spacing: .07em; }
+    }
   </style>
 </head>
 <body>
@@ -433,13 +624,16 @@
   </aside>
 
   <section class="study-home" aria-label="Home">
-    <button class="home-view" type="button" aria-label="View selected work">
+    <button class="home-view" type="button" aria-label="Learn more about Rivington Marx Interiors">
       <img src="../assets/study10-the-nile-nocturne-01.jpg" alt="" fetchpriority="high">
       <img src="../assets/study10-the-nile-nocturne-02.jpg" alt="">
     </button>
-    <button class="home-brand" type="button" aria-label="Rivington Marx — open navigation" aria-haspopup="dialog" aria-controls="home-menu">
-      <img src="../assets/study10-rivington-marx-logo-white.png" alt="">
-    </button>
+    <div class="home-identity">
+      <img src="../assets/study10-rivington-marx-logo-white.png" alt="Rivington Marx Interiors">
+      <h1>Luxury Interior Design. <span>Denver Based. Projects Nationwide.</span></h1>
+    </div>
+    <button class="home-brand" type="button" aria-haspopup="dialog" aria-controls="home-menu">Menu</button>
+    <span class="home-learn" aria-hidden="true" hidden>LEARN MORE</span>
     <div class="stage-actions home-actions">
       <button class="index-button home-index" type="button" aria-expanded="false" aria-controls="project-index"><i aria-hidden="true"><span></span><span></span><span></span><span></span></i>Portfolio</button>
       <a class="quote-button" href="./quote.html">Get a quote</a>
@@ -450,12 +644,14 @@
     <img class="home-menu__brand" src="../assets/study10-rivington-marx-logo.png" alt="Rivington Marx Interiors">
     <button class="home-menu__close" type="button" autofocus>Close</button>
     <nav class="home-menu__links" aria-label="Site sections">
-      <button type="button" data-destination="work"><span aria-hidden="true">01</span>Work</button>
-      <button type="button" data-destination="point"><span aria-hidden="true">02</span>Point of view</button>
-      <button type="button" data-destination="approach"><span aria-hidden="true">03</span>Approach</button>
-      <button type="button" data-destination="studio"><span aria-hidden="true">04</span>Studio</button>
-      <a href="./reviews.html"><span aria-hidden="true">05</span>Reviews</a>
-      <button type="button" data-destination="contact"><span aria-hidden="true">06</span>Contact</button>
+      <button type="button" data-destination="intro"><span aria-hidden="true">01</span>Home</button>
+      <button type="button" data-destination="work"><span aria-hidden="true">02</span>Work</button>
+      <button type="button" data-destination="point"><span aria-hidden="true">03</span>Point of view</button>
+      <button type="button" data-destination="approach"><span aria-hidden="true">04</span>Approach</button>
+      <button type="button" data-destination="services"><span aria-hidden="true">05</span>Services</button>
+      <button type="button" data-destination="studio"><span aria-hidden="true">06</span>Studio</button>
+      <a href="./reviews.html"><span aria-hidden="true">07</span>Reviews</a>
+      <button type="button" data-destination="contact"><span aria-hidden="true">08</span>Contact</button>
     </nav>
   </dialog>
 
@@ -493,9 +689,11 @@
     <section class="right-stage" aria-label="Interactive presentation">
       <nav class="stage-nav" aria-label="Study sections">
         <div class="nav-list">
+          <button class="nav-button" type="button" data-group="intro">Home</button>
           <button class="nav-button is-active" type="button" data-group="work">Work</button>
           <button class="nav-button" type="button" data-group="point">Point of view</button>
           <button class="nav-button" type="button" data-group="approach">Approach</button>
+          <div class="services-menu"><a class="nav-button services-menu__link" href="#services">Services</a><details><summary aria-label="Show service pages"><span aria-hidden="true"></span></summary><div class="services-menu__choices"><a href="#services">All services</a><a href="#services-interior-design">Interior Design</a><a href="#services-kitchen-design">Kitchen Design</a><a href="#services-bathroom-design">Bathroom Design</a><a href="#services-home-remodeling">Home Remodeling</a><a href="#services-design-build">Design Build</a><a href="#services-architectural-design">Architectural Design</a></div></details></div>
           <button class="nav-button" type="button" data-group="studio">Studio</button>
           <a class="nav-button" href="./reviews.html">Reviews</a>
           <button class="nav-button" type="button" data-group="contact">Contact</button>
@@ -506,7 +704,7 @@
         </div>
       </nav>
 
-      <div class="stage-viewport">
+      <div class="stage-viewport" tabindex="-1">
         <div class="media-track" aria-live="polite"></div>
       </div>
       <div class="stage-note">Horizontal study / Client imagery only</div>
@@ -580,6 +778,8 @@
       };
 
       const groups = {
+        intro: {entries: [{"title": "<em>Luxury Interior Design.</em><br>Denver Based. Projects Nationwide.", "short": "", "image": "../assets/study10-beyond-the-pale-02.jpg", "alt": "Light-filled living room with a fireplace and layered seating", "description": "Rivington Marx Interiors is a nationally recognized, award-winning boutique studio for residential interiors and interior architecture. The Denver team takes on new homes and thoughtful refreshes in Colorado and nationwide.", "meta": [], "accent": "#a62a20", "flyout": "", "links": [], "feature": ""}, {"title": "Rivington Marx – <em>Design Done Differently</em>", "short": "", "description": "", "meta": [], "accent": "#a62a20", "flyout": "", "links": [], "feature": "principles", "principles": [{"title": "Bespoke Design Intelligence", "description": "We believe a home should do more than impress. It should reveal something true.", "content": "<p>Too often, interior design is reduced to surface decisions and borrowed aesthetics. Spaces are styled for approval rather than lived experience, shaped by trends instead of intention. We reject that approach entirely.</p><p>Design, to us, is an act of intention. Every environment we create is informed by how life actually unfolds: quiet mornings, evolving rituals, moments of gathering and retreat. Every line, material, and proportion is chosen with purpose. Nothing exists to serve aesthetic performance alone.</p><p>Our work is deeply bespoke and rooted in clarity. We do not impose a signature style or recycle concepts. Instead, we translate personal narratives, architecture, and long-term use into spaces that feel considered, enduring, and quietly confident.</p>"}, {"title": "Specialized Workflow Systems", "description": "Exceptional design requires disciplined execution. From the outset, we map out what matters, what comes next, and where teams can work more efficiently.", "content": "<p>The result is a smoother creative process with fewer hold-ups and less unnecessary spending.</p><p><strong>This system allows us to:</strong></p><ol><li>Reduce unnecessary revisions</li><li>Control costs without compromising quality</li><li>Streamline approvals and selections</li><li>Maintain momentum throughout the project</li></ol><p>Efficiency, for us, is not a shortcut. It is a form of respect. For the client, the design, and the process itself.</p>"}, {"title": "Integrated Design + Construction", "description": "Fragmentation is the enemy of great outcomes. We match vision with execution from the start by combining design and construction.", "content": "<p>Our teams bring different areas of expertise to the same table. This helps protect the original design, catch issues early, and carry the vision through construction.</p><p><strong>This integrated approach creates:</strong></p><ol><li>Fewer handoffs and clearer accountability</li><li>Reduced redundancies and delays</li><li>Greater budget transparency</li><li>A more seamless client experience</li></ol><p>Design and construction are not separate conversations. We ensure they speak the same language.</p><p>Together, these principles result in a more mindful way of working. One that values innovation, appreciates the process, and creates long-lasting environments.</p>"}], "texture": true}, {"title": "", "short": "", "image": "../assets/study10-midcentury-globetrotter-03.jpg", "alt": "Timber dining table with black chairs and an artful wall light", "description": "", "meta": [], "accent": "#a62a20", "flyout": "", "links": [], "feature": "", "railQuote": ["Rather than go with a traditional arrangement in one of the rooms, as we wanted, Troy influenced our decision and took us out of our comfort zone. We are so grateful that he did. To this day, it is the most complimented and appreciated part of the design.", "Matt &amp; Lance, Denver, CO"]}]},
+        services: {entries: [{"title": "Our Luxury Interior Design Services <em>in Denver</em>", "short": "", "image": "../assets/study10-in-the-studio-01.jpg", "alt": "Rivington Marx studio lounge with art and layered furnishings", "description": "At Rivington Marx Interiors, our celebrated team of designers specializes in transforming homes into highly personalized works of art, shaped with precision and intention. Every project begins with a deep appreciation for context, architecture, and individual expression, helping each home reflect both its setting and the lifestyle of its owner.", "meta": [], "accent": "#a62a20"}, {"title": "“Our specialty is using <em>inspiring and transformative designs</em> to enhance the lives of our clients everywhere.”", "short": "", "image": "../assets/study10-adventures-in-moodsetting-10.jpg", "alt": "A richly furnished room with a chandelier and antiques", "description": "", "meta": [], "accent": "#a62a20", "editorial": true, "serviceBody": "<p>Our process is comprehensive and highly curated. From thoughtfully appointed furnishings to full-scale renovations and new-build residences, we bring expertise and exacting attention to projects of every scale.</p><p>For more complex undertakings, we integrate interior design, architectural planning, construction, and project management to create results that feel functional, cohesive, and timeless.</p><p>Our promise is to shape spaces that reflect who you are today while standing as enduring expressions of beauty, elegance, and possibility.</p>"}, {"title": "Interior <em>Design</em>", "short": "", "image": "../assets/study10-the-pink-pony-05.jpg", "alt": "Dining room with a sculptural chandelier", "description": "Begin your design journey with a private consultation at Rivington Marx Interiors, where we listen closely to your aspirations and explore how they can shape a personalized approach to your home. Together, we consider every aspect of the project, from the larger design vision and spatial flow to the curated furnishings, lighting, art, and accessories that bring each room to life.", "meta": [], "accent": "#a62a20", "slug": "interior-design", "serviceBody": "<section class=\"service-scope\"><h2>Our interior design services include:</h2><ul role=\"list\"><li>Full-home space planning and furniture layouts</li><li>Color palette development</li><li>Decorative and architectural lighting specifications</li><li>Tile, stone, and flooring selection, including pattern design</li><li>Hardware, plumbing fixture, and finish coordination</li><li>Paint and wall finish selection</li><li>Furniture selection and custom upholstery</li><li>Window treatment selection and detailing</li><li>Art curation, placement, and installation coordination</li><li>Styling with accessories, objects, and soft goods</li><li>Procurement support and installation oversight</li></ul></section><p>We keep the experience clear, collaborative, and enjoyable from beginning to end. Your preferences help shape the creative direction, while we pay close attention to how each room needs to look, feel, and function. The finished home feels polished and welcoming, with details that belong together rather than competing for attention.</p>"}, {"title": "Kitchen <em>Design</em>", "short": "", "image": "../assets/study10-tailored-in-stone-04.jpg", "alt": "Kitchen with a stone island and custom cabinetry", "description": "Collaborate with Rivington Marx Interiors’ award-winning kitchen design team to create a space that feels beautiful, highly functional, and closely connected to the rest of your home. From cabinetry and appliance placement to lighting and material selections, every detail is considered as part of one cohesive design.", "meta": [], "accent": "#a62a20", "slug": "kitchen-design", "serviceBody": "<section class=\"service-scope\"><h2>Our kitchen design expertise includes:</h2><ul role=\"list\"><li>Fully custom cabinetry design, specification, supply, and installation</li><li>Space planning and layout optimization</li><li>Kitchen lighting design</li><li>Material, countertop, hardware, and fixture selection</li><li>Appliance integration and ergonomic planning</li><li>Construction documents and cabinetry elevations</li><li>Plumbing, electrical, and trade coordination</li><li>Remodel management from concept through construction</li><li>Styling and final installation coordination</li></ul></section><p>With kitchen design handled in-house, architecture, cabinetry, construction, and the finishing details stay connected from the start. Clients get a clearer process, and the design carries through more consistently from the first plans to the final installation.</p>"}, {"title": "Bathroom <em>Design</em>", "short": "", "image": "../assets/study10-tailored-in-stone-12.jpg", "alt": "Bathroom with a large window and stone finishes", "description": "A well-designed bathroom should support the rhythms of daily life while still feeling considered and restorative. Our bathroom design team develops personalized spaces that balance comfort, storage, lighting, materials, and long-term functionality.", "meta": [], "accent": "#a62a20", "slug": "bathroom-design", "serviceBody": "<section class=\"service-scope\"><h2>Our bathroom design services include:</h2><ul role=\"list\"><li>Bathroom layout planning and space optimization</li><li>Custom vanity and cabinetry design</li><li>Tile, stone, flooring, and surface selection</li><li>Decorative and architectural lighting design</li><li>Plumbing fixture, hardware, and finish specification</li><li>Shower, tub, and wet-area planning</li><li>Construction drawings and elevations</li><li>Plumbing, electrical, and construction coordination</li><li>Remodel oversight and installation coordination</li></ul></section><p>Each bathroom is designed in relation to the architecture and character of the larger home. Our team guides every selection with care so the finished space feels polished, purposeful, and distinctly personal.</p>"}, {"title": "Home <em>Remodeling</em>", "short": "", "image": "../assets/study10-parlors-power-05.jpg", "alt": "Renovated sitting room with preserved historic trim", "description": "Rivington Marx Interiors manages home remodeling projects with careful planning, structured oversight, and close coordination between the design and construction teams. By considering architecture, interiors, and field execution together, we help protect the larger design vision throughout every phase of the remodel.", "meta": [], "accent": "#a62a20", "slug": "home-remodeling", "serviceBody": "<section class=\"service-scope\"><h2>Our home remodeling services include:</h2><ul role=\"list\"><li>Full-home and multi-room renovations</li><li>Kitchen and bathroom remodeling</li><li>Interior reconfigurations and additions</li><li>Construction planning and sequencing</li><li>Coordination with builders, subcontractors, and tradespeople</li><li>Review of drawings, elevations, and specifications</li><li>Quality control and installation oversight</li><li>Timeline and project coordination</li><li>On-site problem-solving with a design-led approach</li></ul></section><p>By keeping design decisions and field execution closely connected, we help each phase move forward with greater clarity and alignment.</p>"}, {"title": "Design <em>Build</em>", "short": "", "image": "../assets/study10-the-pink-pony-02.jpg", "alt": "Blue lounge with brass lighting and layered seating", "description": "Our design-build approach brings design and construction together from the earliest stages of a project. Rather than treating each discipline as a separate process, Rivington Marx Interiors coordinates creative direction, architectural planning, budgeting, construction, and installation as parts of one complete vision.", "meta": [], "accent": "#a62a20", "slug": "design-build", "serviceBody": "<section class=\"service-scope\"><h2>Our design-build services include:</h2><ul role=\"list\"><li>Early project evaluation and feasibility planning</li><li>Integrated interior design and construction coordination</li><li>Preliminary scope, budget, and scheduling guidance</li><li>Architectural and interior drawing development</li><li>Material, finish, fixture, and furnishing specifications</li><li>Coordination with architects, engineers, builders, and fabricators</li><li>Construction management and quality oversight</li><li>Coordination of custom cabinetry and architectural details</li><li>Procurement and installation coordination</li><li>Final styling and project completion</li></ul></section><p>This integrated model helps reduce gaps between what is designed and what is built. Clients benefit from clearer communication, stronger continuity, and a team that remains closely involved from the first concept through the final reveal.</p>"}, {"title": "Architectural <em>Design</em>", "short": "", "image": "../assets/foyer.jpg", "alt": "Foyer with a staircase, artwork and historic detail", "description": "Rivington Marx Interiors works closely with architects and builders to ensure that interior architecture is considered with precision from the beginning. Every component, including flooring, cabinetry, lighting, millwork, hardware, and spatial relationships, is carefully designed to support the long-term functionality of the house as well as the architectural objective.", "meta": [], "accent": "#a62a20", "slug": "architectural-design", "serviceBody": "<section class=\"service-scope\"><h2>Our interior architectural design and drafting services include:</h2><ul role=\"list\"><li>Comprehensive drawing sets for remodels and interior space reconfigurations</li><li>Floor plans, reflected ceiling plans, elevations, and custom details</li><li>Lighting, electrical, plumbing, and audiovisual layout coordination</li><li>Window and door coordination as part of the interior architectural plan</li><li>CAD-drafted plans</li><li>Detailed millwork and cabinetry drawings</li><li>Oversight of custom architectural fabrication</li><li>Collaboration with architects, builders, engineers, and specialty fabricators</li><li>Review of architectural plans through an interior design lens</li></ul></section><p>Careful planning keeps architecture, construction, and interior design moving in the same direction. That coordination shows in the finished home, where the layout, details, and everyday function feel naturally connected.</p>"}]},
         work: {
           label: 'Selected work',
           entries: [
@@ -648,6 +848,12 @@
       let dragging = false;
       let swapTimer = null;
       let sectionWheelLock = false;
+      let readingWheel;
+      const wheelGestureGap = 160;
+      let serviceEdgeScrolls = 0;
+      let serviceEdgeScrollStart = 0;
+      const serviceScrollsToChangeSlide = 10;
+      const serviceEdgeScrollDuration = 350;
 
       const root = document.documentElement;
       const site = document.querySelector('.site');
@@ -671,20 +877,33 @@
       const home = document.querySelector('.study-home');
       const homeView = document.querySelector('.home-view');
       const homeBrand = document.querySelector('.home-brand');
+      const homeLearn = document.querySelector('.home-learn');
+      const servicesMenu = document.querySelector('.services-menu details');
+      const servicesLink = document.querySelector('.services-menu__link');
+      const hideHomeLearn = () => { homeLearn.hidden = true; };
+      homeView.addEventListener('pointermove', event => {
+        if (event.pointerType !== 'mouse') return;
+        homeLearn.style.left = Math.max(32, Math.min(innerWidth - 32, event.clientX)) + 'px';
+        homeLearn.style.top = Math.max(32, Math.min(innerHeight - 32, event.clientY)) + 'px';
+        homeLearn.hidden = false;
+      });
+      homeView.addEventListener('pointerleave', hideHomeLearn);
       const homeIndex = document.querySelector('.home-index');
       const homeMenu = document.querySelector('.home-menu');
       const returnHome = document.querySelector('.left-rail .brand');
       const enterSite = () => {
         if (home.inert) return;
+        hideHomeLearn();
         home.inert = true;
         site.inert = false;
         home.classList.add('is-away');
       };
-      const openHomeDestination = (group) => {
+      const openHomeDestination = (group, index = 0) => {
         if (homeMenu.open) homeMenu.close();
-        setGroup(group);
+        setGroup(group, index);
         enterSite();
-        navButtons.find(button => button.dataset.group === group).focus({ preventScroll: true });
+        const navTarget = navButtons.find(button => button.dataset.group === group);
+        (navTarget ?? (group === 'services' ? servicesLink : viewport)).focus({ preventScroll: true });
       };
       const indexClose = document.querySelector('.index-close');
       const projectList = document.querySelector('.project-list');
@@ -708,7 +927,7 @@
       let galleryWheelLock = false;
 
       const pad = (value) => String(value).padStart(2, '0');
-      const horizontalCopyGroups = new Set(['work', 'point', 'approach', 'studio']);
+      const horizontalCopyGroups = new Set(['work', 'point', 'approach', 'studio', 'intro', 'services']);
       const studioEntries = groups.studio.entries;
       const studioPhotoGroups = [
         [
@@ -738,23 +957,47 @@
       const copyTargetX = () => -(activeCopyIndex() * 100);
 
       const copyPanelMarkup = (entry, index) => {
+        const isService = activeGroup === 'services';
+        const serviceBody = entry.serviceBody ? `<div class="service-body">${entry.serviceBody}</div>` : '';
         const heading = entry.editorial
           ? `<blockquote class="title editorial-quote">${entry.title}</blockquote>`
-          : `<h1 class="title${entry.featured ? ' title--featured' : ''}">${entry.title}</h1>`;
-        const details = entry.editorial ? '' : `<div class="meta">${entry.meta.map(([key, value]) => `<div class="meta__item"><span class="meta__key">${key}</span><span class="meta__value">${value}</span></div>`).join('')}</div>`;
-        return `<section class="copy-panel${entry.editorial ? ' copy-panel--editorial' : ''}" aria-hidden="${index === activeCopyIndex() ? 'false' : 'true'}">${heading}<p class="description">${entry.description}</p>${details}</section>`;
+          : entry.principles ? `<h2 class="title">${entry.title}</h2>`
+          : entry.title ? `<h1 class="title${entry.featured ? ' title--featured' : ''}">${entry.title}</h1>` : '';
+        const links = entry.links?.length ? '<div class="editorial-links">' + entry.links.map(([label, href]) => '<a href="' + href + '">' + label + '</a>').join('') + '</div>' : '';
+        const details = entry.editorial || !entry.meta.length ? '' : `<div class="meta">${entry.meta.map(([key, value]) => `<div class="meta__item"><span class="meta__key">${key}</span><span class="meta__value">${value}</span></div>`).join('')}</div>`;
+        const railQuote = entry.railQuote ? `<figure class="home-rail-quote"><blockquote>“${entry.railQuote[0]}”</blockquote><figcaption>${entry.railQuote[1]}</figcaption></figure>` : '';
+        return `<section class="copy-panel${isService ? ' copy-panel--service' : ''}${isService && entry.slug ? ' copy-panel--service-detail' : ''}${entry.editorial ? ' copy-panel--editorial' : ''}${entry.principles ? ' copy-panel--principles' : ''}"${isService ? ' tabindex="0"' : ''} aria-hidden="${index === activeCopyIndex() ? 'false' : 'true'}">${heading}${entry.description ? `<p class="description">${entry.description}</p>` : ""}${details}${railQuote}${serviceBody}${links}</section>`;
       };
 
+      let serviceSlideTransition;
       const renderCopyTrack = () => {
+        serviceSlideTransition = undefined;
+        copyTrack.classList.remove('is-sliding');
         copyTrack.innerHTML = groups[activeGroup].entries.map(copyPanelMarkup).join('');
         copyTrack.dataset.group = activeGroup;
-        copyTrack.style.transform = `translate3d(${copyTargetX()}%,0,0)`;
       };
 
       const updateCopyTrack = () => {
         if (copyTrack.dataset.group !== activeGroup) renderCopyTrack();
-        copyTrack.style.transform = `translate3d(${copyTargetX()}%,0,0)`;
-        [...copyTrack.children].forEach((panel, index) => panel.setAttribute('aria-hidden', String(index !== activeCopyIndex())));
+        const target = `translate3d(${copyTargetX()}%, 0px, 0px)`;
+        if (copyTrack.style.transform !== target) {
+          const slidingService = activeGroup === 'services' && !reduceMotion;
+          copyTrack.classList.toggle('is-sliding', slidingService);
+          copyTrack.style.transform = target;
+          if (slidingService) {
+            const transition = copyTrack.getAnimations().find(animation => animation.transitionProperty === 'transform');
+            serviceSlideTransition = transition;
+            const revealScrollbar = () => {
+              if (serviceSlideTransition === transition) copyTrack.classList.remove('is-sliding');
+            };
+            if (transition) transition.finished.then(revealScrollbar, revealScrollbar);
+            else revealScrollbar();
+          }
+        }
+        [...copyTrack.children].forEach((panel, index) => {
+          panel.inert = index !== activeCopyIndex();
+          panel.setAttribute('aria-hidden', String(panel.inert));
+        });
       };
 
       const buildSlide = (entry, index) => {
@@ -768,10 +1011,15 @@
         const quote = entry.testimonial;
         if (isWork) node.classList.add('slide--work');
         const testimonial = quote ? `<figure class="slide__testimonial"><blockquote>“${quote}”</blockquote>${entry.attribution ? `<figcaption>${entry.attribution}</figcaption>` : ''}</figure>` : '';
-        const firstMedia = `<div class="slide__media"><img src="${entry.image}" alt="${entry.alt}"${entry.contact ? ' draggable="false"' : ''} ${index ? 'loading="lazy"' : ''} decoding="async">${testimonial}</div>`;
+        const firstMedia = entry.texture
+          ? '<div class="slide__media slide__media--woven" aria-hidden="true"></div>'
+          : `<div class="slide__media"><img src="${entry.image}" alt="${entry.alt}"${entry.contact ? ' draggable="false"' : ''} ${index ? 'loading="lazy"' : ''} decoding="async">${testimonial}</div>`;
         const secondMedia = entry.second ? `<div class="slide__media"><img src="${entry.second}" alt="" loading="lazy" decoding="async"></div>` : '';
         const contact = entry.contact ? `<div class="slide__cta"><span>Begin a conversation.</span><a href="./quote.html">Contact the studio <b aria-hidden="true">↗</b></a></div>` : '';
-        node.innerHTML = `${firstMedia}${secondMedia}<div class="slide__shade"></div>${contact}<div class="slide__caption"><strong>${entry.short}</strong></div>`;
+        const overlay = entry.principles ? '<div class="slide__feature" tabindex="0" role="region" aria-label="Design principles" inert><div class="principle-cards">' + entry.principles.map((item, cardIndex) =>
+          `<section class="principle-card"><button class="principle-card__toggle" type="button" aria-expanded="false" aria-controls="principle-copy-${cardIndex}"><span class="principle-card__title">${item.title}</span><span class="principle-card__tagline">${item.description}</span><span class="principle-card__icon" aria-hidden="true"></span></button><div class="principle-card__reveal" id="principle-copy-${cardIndex}" inert><div><div class="principle-card__content">${item.content}</div></div></div></section>`
+        ).join('') + '</div></div>' : '';
+        node.innerHTML = `${firstMedia}${secondMedia}<div class="slide__shade"></div>${contact}${overlay}${entry.short ? `<div class="slide__caption"><strong>${entry.short}</strong></div>` : ""}`;
         if (isWork) {
           const view = document.createElement('button');
           view.type = 'button';
@@ -837,6 +1085,8 @@
         [...track.children].forEach((slide, index) => {
           const active = index === activeIndex;
           slide.classList.toggle('is-active', active);
+          const feature = slide.querySelector('.slide__feature');
+          if (feature) feature.inert = !active;
           const view = slide.querySelector('.work-view');
           if (view) view.tabIndex = active ? 0 : -1;
         });
@@ -846,6 +1096,8 @@
         const max = currentEntries().length - 1;
         const target = Math.max(0, Math.min(max, index));
         if (target === activeIndex) return;
+        readingWheel = undefined;
+        serviceEdgeScrolls = 0;
         activeIndex = target;
         track.style.transform = `translate3d(${targetX()}px,0,0)`;
         updateActiveSlides();
@@ -853,14 +1105,18 @@
         preloadNearby();
       };
 
-      const setGroup = (name) => {
-        if (!groups[name] || name === activeGroup) return;
+      const setGroup = (name, index = 0) => {
+        if (!Object.hasOwn(groups, name)) return;
+        if (name === activeGroup) { goTo(index); return; }
         clearTimeout(swapTimer);
+        readingWheel = undefined;
+        serviceEdgeScrolls = 0;
         stage.classList.add('is-swapping');
         copy.classList.add('is-switching');
         copyViewport.classList.add('is-switching');
         activeGroup = name;
-        activeIndex = 0;
+        activeIndex = index;
+        servicesLink.classList.toggle('is-active', name === 'services');
         navButtons.forEach((button) => button.classList.toggle('is-active', button.dataset.group === name));
         swapTimer = setTimeout(() => {
           renderTrack();
@@ -890,6 +1146,7 @@
           button.addEventListener('click', () => {
             activeGroup = 'work';
             activeIndex = index;
+            servicesLink.classList.remove('is-active');
             navButtons.forEach((item) => item.classList.toggle('is-active', item.dataset.group === 'work'));
             renderTrack();
             renderCopy(true);
@@ -979,7 +1236,7 @@
       navButtons.forEach((button) => button.addEventListener('click', () => setGroup(button.dataset.group)));
       indexButton.addEventListener('click', () => setIndex(true));
       homeIndex.addEventListener('click', () => setIndex(true));
-      homeView.addEventListener('click', () => openHomeDestination('work'));
+      homeView.addEventListener('click', () => openHomeDestination('intro'));
       homeBrand.addEventListener('click', () => homeMenu.showModal());
       homeMenu.querySelector('.home-menu__close').addEventListener('click', () => homeMenu.close());
       homeMenu.querySelectorAll('[data-destination]').forEach(button => {
@@ -997,11 +1254,98 @@
       galleryPrev.addEventListener('click', () => updateGallery(galleryIndex - 1));
       galleryNext.addEventListener('click', () => updateGallery(galleryIndex + 1));
       projectGallery.addEventListener('wheel', stepGalleryOnWheel, { passive: false });
+      const route = hash => {
+        const routeName = hash.slice(1);
+        if (routeName === 'portfolio') {
+          enterSite();
+          setIndex(true);
+          return true;
+        }
+        if (routeName.startsWith('services-')) {
+          const entries = groups.services.entries;
+          const service = routeName.slice('services-'.length);
+          const index = /^\d+$/.test(service)
+            ? [0, 2, 3, 4, 5, 6, 7, 1][Number(service)]
+            : entries.findIndex(entry => entry.slug === service);
+          if (index === undefined || index < 0) return false;
+          openHomeDestination('services', index);
+          return true;
+        }
+        const match = /^(intro|services)(?:-(\d+))?$/.exec(routeName);
+        if (match) {
+          const index = Number(match[2] || 0);
+          if (index >= groups[match[1]].entries.length) return false;
+          openHomeDestination(match[1], index);
+          return true;
+        }
+        if (Object.hasOwn(groups, routeName)) {
+          openHomeDestination(routeName);
+          return true;
+        }
+        return false;
+      };
+      site.addEventListener('click', event => {
+        const toggle = event.target.closest('.principle-card__toggle');
+        if (toggle) {
+          const expand = toggle.getAttribute('aria-expanded') !== 'true';
+          toggle.setAttribute('aria-expanded', String(expand));
+          toggle.nextElementSibling.inert = !expand;
+          const feature = toggle.closest('.slide__feature');
+          feature.classList.toggle('has-open-card', !!feature.querySelector('.principle-card__toggle[aria-expanded="true"]'));
+          return;
+        }
+        const link = event.target.closest('a[href^="#"]');
+        if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+        if (!route(link.getAttribute('href'))) return;
+        event.preventDefault();
+        servicesMenu.open = false;
+      });
+      document.addEventListener('click', event => {
+        if (!servicesMenu.contains(event.target)) servicesMenu.open = false;
+      });
       site.addEventListener('wheel', (event) => {
+        if (event.ctrlKey || event.target.closest('.services-menu')) return;
         if (!usesHorizontalCopy() || projectView.classList.contains('is-open') || indexOverlay.classList.contains('is-open')) return;
+        const deltaMode = event.deltaMode;
         const vertical = Math.abs(event.deltaY) >= Math.abs(event.deltaX);
         const delta = vertical ? event.deltaY : event.deltaX;
-        if (Math.abs(delta) < 8) return;
+        const scrollArea = event.target.closest('.slide__feature, .copy-panel--service');
+        const readingService = vertical && delta !== 0 && scrollArea?.classList.contains('copy-panel--service-detail');
+        if (!readingService) serviceEdgeScrolls = 0;
+        if (vertical && scrollArea) {
+          const { scrollTop, scrollHeight, clientHeight } = scrollArea;
+          const canScroll = delta < 0 ? scrollTop > 0 : scrollTop + clientHeight < scrollHeight - 1;
+          if (readingService) {
+            const direction = Math.sign(delta);
+            if (canScroll || Math.sign(serviceEdgeScrolls) !== direction) serviceEdgeScrolls = 0;
+            if (canScroll) return;
+            event.preventDefault();
+            if ((deltaMode === WheelEvent.DOM_DELTA_PIXEL && Math.abs(delta) < 8) || sectionWheelLock) return;
+            if (serviceEdgeScrolls === 0) serviceEdgeScrollStart = event.timeStamp;
+            serviceEdgeScrolls += direction;
+            // A single burst of wheel events can arrive before the reader notices the edge.
+            if (Math.abs(serviceEdgeScrolls) < serviceScrollsToChangeSlide ||
+                event.timeStamp - serviceEdgeScrollStart < serviceEdgeScrollDuration) return;
+            serviceEdgeScrolls = 0;
+          }
+          const isReading = delta > 0 && scrollArea.classList.contains('has-open-card');
+          if (isReading) {
+            // Momentum events belong to the gesture that reached the bottom.
+            const freshGesture = readingWheel?.area === scrollArea &&
+              event.timeStamp - readingWheel.time > wheelGestureGap;
+            readingWheel = { area: scrollArea, time: event.timeStamp };
+            if (!canScroll && !freshGesture) {
+              event.preventDefault();
+              return;
+            }
+          } else {
+            readingWheel = undefined;
+          }
+          if (canScroll) return;
+        } else {
+          readingWheel = undefined;
+        }
+        if (!readingService && Math.abs(delta) < 8) return;
         event.preventDefault();
         if (sectionWheelLock) return;
         sectionWheelLock = true;
@@ -1010,7 +1354,7 @@
       }, { passive: false });
 
       track.addEventListener('pointerdown', (event) => {
-        if (activeGroup === 'contact') return;
+        if (activeGroup === 'contact' || event.target.closest('.slide__feature')) return;
         dragging = true;
         dragDistance = 0;
         dragStart = event.clientX;
@@ -1038,6 +1382,11 @@
 
       addEventListener('keydown', (event) => {
         if (event.key === 'Escape') {
+          if (servicesMenu.open) {
+            servicesMenu.open = false;
+            servicesMenu.querySelector('summary').focus();
+            return;
+          }
           if (projectView.classList.contains('is-open')) closeProject();
           else if (indexOverlay.classList.contains('is-open')) setIndex(false);
         }
@@ -1110,13 +1459,7 @@
       renderCopy(true);
       preloadNearby();
 
-      const requestedSection = location.hash.slice(1);
-      if (requestedSection === 'portfolio') {
-        enterSite();
-        setIndex(true);
-      } else if (Object.hasOwn(groups, requestedSection)) {
-        openHomeDestination(requestedSection);
-      }
+      route(location.hash);
     })();
   </script>
 </body>
