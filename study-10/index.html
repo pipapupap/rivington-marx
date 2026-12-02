@@ -103,7 +103,7 @@
     }
     .title em { font-weight: 400; }
     .title--featured em, .copy-track[data-group="studio"] .title em { color: var(--accent); }
-    .editorial-quote em, .copy-track:is([data-group="point"], [data-group="approach"]) .title em { color: #a62a20; font-weight: 400; }
+    .editorial-quote em, .copy-track[data-group="approach"] .title em { color: #a62a20; font-weight: 400; }
     .copy-panel--editorial .description { margin-top: 20px; }
 
     @media (max-height: 760px) {
@@ -424,9 +424,25 @@
     .project-gallery__slide img { object-fit: contain; }
     .story-panel h2 { max-width: none; font-size: clamp(32px, 3vw, 54px); }
     .story-panel p { max-width: none; color: rgba(242,239,230,.86); }
+    .story-panel .project-credits { display: grid; gap: 5px; margin: -8px 0 36px; }
+    .story-panel .project-credits p { color: rgba(242,239,230,.76); font: 13px/1.45 var(--sans); }
+    .story-panel .project-credits p + p { margin: 0; }
+    .story-panel .project-concept-title { max-width: none; margin: 0 0 9px; }
+    .story-panel .project-renovation { margin-top: 18px; font-style: italic; }
+    .left-rail.is-contact .meta { display: block; }
+    .contact-list { display: grid; gap: 17px; padding: 0; margin: 0; list-style: none; }
+    .contact-list li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 12px; align-items: start; font: 16px/1.45 var(--serif); }
+    .contact-list svg { color: var(--accent); margin-top: 1px; }
+    .contact-list a:is(:hover, :focus-visible) { color: var(--accent); }
     .project-facts { margin: 0; }
-    .project-facts div { padding: 13px 0; border-top: 1px solid rgba(242,239,230,.2); }
-    .project-facts dt { margin-bottom: 6px; color: var(--accent); font-size: 10px; letter-spacing: .13em; text-transform: uppercase; }
+    .project-facts > div { padding-block: 16px; border-top: 1px solid rgba(242,239,230,.2); }
+    .story-panel.story-panel--facts { padding-top: 0; }
+    .story-panel--facts .project-facts > :first-child { border-top: 0; }
+    .story-panel .project-concept-title, .project-facts dt {
+      color: var(--project-accent); font: 400 11px/1.4 var(--sans);
+      letter-spacing: .13em; text-transform: uppercase;
+    }
+    .project-facts dt { margin-bottom: 6px; }
     .project-facts dd { margin: 0; font: 17px/1.4 var(--serif); }
     .services-menu { position: relative; display: flex; align-items: center; flex-shrink: 0; }
     .services-menu summary {
@@ -442,7 +458,7 @@
     .services-menu__choices { position: absolute; z-index: 25; top: 100%; left: 0; min-width: 196px; padding: 6px 0; color: var(--ink); background: var(--paper); border: 1px solid rgba(25,26,23,.2); box-shadow: 0 8px 26px rgba(0,0,0,.25); }
     .stage-nav .services-menu__choices a { display: block; padding: 10px 14px; color: var(--ink); font: 500 12px/1.3 var(--sans); letter-spacing: .01em; text-transform: none; }
     .stage-nav .services-menu__choices a:hover, .stage-nav .services-menu__choices a:focus-visible { color: var(--cream); background: #442827; }
-    @media (max-width: 1280px) {
+    @media (max-width: 1700px) {
       .stage-nav { gap: 8px; padding-inline: 12px; }
       .stage-nav .nav-list, .stage-nav .stage-actions { gap: 8px; }
       .stage-nav .index-button { gap: 5px; }
@@ -450,15 +466,45 @@
     .editorial-links { display: grid; gap: 7px 15px; grid-template-columns: repeat(2,minmax(0,1fr)); margin-top: 24px; }
     .editorial-links a { display: inline-block; color: var(--accent); text-decoration: underline; text-underline-offset: 4px; font: 600 11px/1.5 var(--sans); }
     .editorial-links a:hover { color: var(--ink); }
-    .copy-track[data-group="intro"] .title, .copy-track[data-group="services"] .title { font-size: clamp(35px,4vw,68px); }
+    .copy-track:is([data-group="intro"], [data-group="about"], [data-group="services"]) :is(h1, h2).title,
+    .left-rail.is-contact .copy-stack .title { font-size: clamp(35px, 4vw, 68px); }
     .copy-track:is([data-group="intro"],[data-group="services"]) .title em { color: var(--accent); }
     .copy-area:has(.copy-track[data-group="services"]) {
       padding: clamp(34px, 6vh, 66px) 0 clamp(12px, 2.4vh, 30px);
     }
-    .copy-viewport:has(.copy-track[data-group="services"]) {
+    .copy-viewport:has(.copy-track:is([data-group="services"], [data-group="about"])) {
       width: auto; height: 100%; margin-inline-end: calc(-1 * var(--rail-padding)); overflow: clip;
     }
-    .copy-track[data-group="services"] { height: 100%; }
+    .copy-track:is([data-group="services"], [data-group="about"]) { height: 100%; }
+    .copy-area:has(.copy-track[data-group="about"]) {
+      padding: clamp(18px, 4vh, 44px) 0 clamp(12px, 2.4vh, 30px);
+    }
+    .copy-panel--about {
+      display: flex; flex-direction: column; overflow: hidden auto;
+      overscroll-behavior-y: contain; padding: 4px calc(12px + var(--rail-padding)) 4px 0;
+      --scrollbar-ink: #777168;
+    }
+    .copy-panel--about > :first-child { margin-top: auto; }
+    .copy-panel--about > :last-child { margin-bottom: auto; }
+    .about-first-name { color: var(--accent); }
+    .copy-panel--about .title { line-height: 1; }
+    .about-subtitle { margin: 14px 0 0; color: #615a50; font: 500 13px/1.5 var(--sans); }
+    h2.about-subtitle { color: var(--ink); font: 400 clamp(20px, 1.65vw, 27px)/1.18 var(--serif); }
+    p.about-subtitle { padding-bottom: 14px; border-bottom: 1px solid var(--line); }
+    .about-body { margin-top: 20px; font: 17px/1.53 var(--serif); }
+    .about-body > * { margin: 0; }
+    .about-body > * + * { margin-top: 14px; }
+    .about-body a { color: var(--accent); text-decoration: none; }
+    .about-body a:hover { color: #77251e; }
+    .about-body a:focus-visible { outline: 1px solid currentColor; outline-offset: 2px; }
+    .about-quote {
+      display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 8px;
+      color: #63352e; font-style: italic;
+    }
+    .about-quote p { margin: 0; }
+    .about-quote__mark { color: var(--accent); font: 400 48px/.9 var(--serif); }
+    .slide--about .slide__shade { display: none; }
+    .slide--about .slide__media:first-child img { object-position: center 38%; }
     .copy-panel--service {
       --scrollbar-ink: #777168;
       display: flex; flex-direction: column; overflow: hidden auto;
@@ -469,30 +515,29 @@
       flex-basis: 100%; margin-inline-end: 0;
       padding-inline-end: calc(10px + var(--rail-padding));
     }
-    .copy-track.is-sliding .copy-panel--service, .copy-panel--service[aria-hidden="true"] {
+    .copy-track.is-sliding .copy-panel--service, :is(.copy-panel--service, .copy-panel--about)[aria-hidden="true"] {
       --scrollbar-ink: transparent;
     }
     .project-story__viewport { --scrollbar-ink: #fff; }
-    .copy-panel--service::-webkit-scrollbar { width: 9px; height: 0; }
+    :is(.copy-panel--service, .copy-panel--about)::-webkit-scrollbar { width: 9px; height: 0; }
     .project-story__viewport::-webkit-scrollbar { width: 5px; height: 0; }
-    :is(.copy-panel--service, .project-story__viewport)::-webkit-scrollbar-track { background: transparent; }
-    .copy-panel--service::-webkit-scrollbar-thumb {
+    :is(.copy-panel--service, .copy-panel--about, .project-story__viewport)::-webkit-scrollbar-track { background: transparent; }
+    :is(.copy-panel--service, .copy-panel--about)::-webkit-scrollbar-thumb {
       background: var(--scrollbar-ink); background-clip: content-box;
       border-inline: 4px solid transparent;
     }
-    .copy-panel--service-detail::-webkit-scrollbar-thumb { border-inline-width: 8px 0; }
+    :is(.copy-panel--service-detail, .copy-panel--about)::-webkit-scrollbar-thumb { border-inline-width: 8px 0; }
     .project-story__viewport::-webkit-scrollbar-thumb {
       background: var(--scrollbar-ink); background-clip: content-box;
       border-inline-start: 4px solid transparent;
     }
     @supports not selector(::-webkit-scrollbar) {
-      .copy-panel--service, .project-story__viewport {
+      .copy-panel--service, .copy-panel--about, .project-story__viewport {
         scrollbar-width: thin; scrollbar-color: var(--scrollbar-ink) transparent;
       }
     }
     .copy-panel--service > :first-child { margin-top: auto; }
     .copy-panel--service > :last-child { margin-bottom: auto; }
-    .copy-track[data-group="services"] .title { font-size: clamp(34px,3.35vw,59px); }
     .copy-track[data-group="services"] .editorial-quote {
       font-size: clamp(27px,2.53vw,45px); font-style: italic; line-height: 1.06; color: var(--ink);
     }
@@ -603,7 +648,7 @@
     .copy-panel--principles { display: flex; flex-direction: column; justify-content: center; }
     .copy-area:has(.copy-panel--principles[aria-hidden="false"]) { padding-block: 0; }
     .copy-track[data-group="intro"] .description:first-child { margin-top: 0; }
-    @media (max-width: 1280px) {
+    @media (max-width: 1700px) {
       .stage-nav .nav-list, .stage-nav .stage-actions { gap: 7px; }
       .stage-nav :is(.nav-button, .index-button, .quote-button) { letter-spacing: .09em; }
     }
@@ -646,12 +691,10 @@
     <nav class="home-menu__links" aria-label="Site sections">
       <button type="button" data-destination="intro"><span aria-hidden="true">01</span>Home</button>
       <button type="button" data-destination="work"><span aria-hidden="true">02</span>Work</button>
-      <button type="button" data-destination="point"><span aria-hidden="true">03</span>Point of view</button>
-      <button type="button" data-destination="approach"><span aria-hidden="true">04</span>Approach</button>
-      <button type="button" data-destination="services"><span aria-hidden="true">05</span>Services</button>
-      <button type="button" data-destination="studio"><span aria-hidden="true">06</span>Studio</button>
-      <a href="./reviews.html"><span aria-hidden="true">07</span>Reviews</a>
-      <button type="button" data-destination="contact"><span aria-hidden="true">08</span>Contact</button>
+      <button type="button" data-destination="about"><span aria-hidden="true">03</span>About</button>
+      <button type="button" data-destination="services"><span aria-hidden="true">04</span>Services</button>
+      <a href="./press.html"><span aria-hidden="true">05</span>Press</a>
+      <button type="button" data-destination="contact"><span aria-hidden="true">06</span>Contact</button>
     </nav>
   </dialog>
 
@@ -691,11 +734,9 @@
         <div class="nav-list">
           <button class="nav-button" type="button" data-group="intro">Home</button>
           <button class="nav-button is-active" type="button" data-group="work">Work</button>
-          <button class="nav-button" type="button" data-group="point">Point of view</button>
-          <button class="nav-button" type="button" data-group="approach">Approach</button>
-          <div class="services-menu"><a class="nav-button services-menu__link" href="#services">Services</a><details><summary aria-label="Show service pages"><span aria-hidden="true"></span></summary><div class="services-menu__choices"><a href="#services">All services</a><a href="#services-interior-design">Interior Design</a><a href="#services-kitchen-design">Kitchen Design</a><a href="#services-bathroom-design">Bathroom Design</a><a href="#services-home-remodeling">Home Remodeling</a><a href="#services-design-build">Design Build</a><a href="#services-architectural-design">Architectural Design</a></div></details></div>
-          <button class="nav-button" type="button" data-group="studio">Studio</button>
-          <a class="nav-button" href="./reviews.html">Reviews</a>
+          <button class="nav-button" type="button" data-group="about">About</button>
+          <div class="services-menu"><a class="nav-button services-menu__link" href="#services">Services</a><details><summary aria-label="Show service pages"><span aria-hidden="true"></span></summary><div class="services-menu__choices"><a href="#services">All services</a><a href="./interior-design.html">Interior Design</a><a href="./kitchen-design.html">Kitchen Design</a><a href="./bathroom-design.html">Bathroom Design</a><a href="./home-remodeling.html">Home Remodeling</a><a href="./design-build.html">Design Build</a><a href="./architectural-design.html">Architectural Design</a></div></details></div>
+          <a class="nav-button" href="./press.html">Press</a>
           <button class="nav-button" type="button" data-group="contact">Contact</button>
         </div>
         <div class="stage-actions">
@@ -785,22 +826,96 @@
           entries: [
             {"title":"The Pink Pony","short":"The Pink Pony","description":"Cream, pink, deep blue and soft grey form the palette of this new-build home.","image":"../assets/study10-the-pink-pony-01.jpg","alt":"The Pink Pony project photograph","meta":[["Neighborhood","Hilltop"],["Focus","Expressive colour"]],"accent":"#edabbf","panel":"#5d3846","tag":"Work / Expressive colour","testimonial":"Their team is exceptionally organized, communicative, passionate and dedicated to their craft.","attribution":"Bryony Brandt · Google review"},
             {"title":"Tailored In Stone","short":"Tailored In Stone","description":"The design concept for this project centered on reconciling a contemporary, minimalist aesthetic with the home’s more traditional architecture.","image":"../assets/study10-tailored-in-stone-01.jpg","alt":"Tailored In Stone project photograph","meta":[["Neighborhood","Cherry Hills Village"],["Focus","Material and craft"]],"accent":"#e7c6a1","panel":"#474037","tag":"Work / Material and craft","testimonial":"Troy is so easy to work with.","attribution":"Bryson Clark · Google review"},
-            {"title":"Adventures in Moodsetting","short":"Adventures in Moodsetting","description":"Deep reds, antiques, portraiture and low lighting play up the character of this 1939 Tudor.","image":"../assets/study10-adventures-in-moodsetting-01.jpg","alt":"Adventures in Moodsetting project photograph","meta":[["Neighborhood","Mayfair"],["Focus","Historic character"]],"accent":"#efab90","panel":"#432b30","tag":"Work / Historic character","testimonial":"From start to finish, a seamless process.","attribution":"Nick Firth · Google review"},
-            {"title":"Parlors &amp; Power","short":"Parlors &amp; Power","description":"An 1880 Second Empire house pairs stained glass, dark trim and mural walls with boldly patterned textiles and dramatic lighting.","image":"../assets/study10-parlors-power-01.jpg","alt":"Parlors &amp; Power project photograph","meta":[["Neighborhood","Curtis Park"],["Focus","Historic architecture"]],"accent":"#dcc49c","panel":"#2b3630","tag":"Work / Historic architecture","testimonial":"The entire team is competent, diligent and easy to work with.","attribution":"Garrett Smith · Google review"},
+            {"title":"Adventures in Moodsetting","short":"Adventures in Moodsetting","description":"Deep reds, antiques, portraiture and low lighting play up the character of this 1939 Tudor.","image":"../assets/study10-adventures-in-moodsetting-01.jpg","alt":"Adventures in Moodsetting project photograph","meta":[["Neighborhood","Mayfair"],["Focus","Historic character"]],"accent":"#d1aeb5","panel":"#432b30","tag":"Work / Historic character","testimonial":"From start to finish, a seamless process.","attribution":"Nick Firth · Google review"},
+            {"title":"Parlors &amp; Power","short":"Parlors &amp; Power","description":"An 1880 Second Empire house pairs stained glass, dark trim and mural walls with boldly patterned textiles and dramatic lighting.","image":"../assets/study10-parlors-power-01.jpg","alt":"Parlors &amp; Power project photograph","meta":[["Neighborhood","Curtis Park"],["Focus","Historic architecture"]],"accent":"#aed0be","panel":"#2b3630","tag":"Work / Historic architecture","testimonial":"The entire team is competent, diligent and easy to work with.","attribution":"Garrett Smith · Google review"},
             {"title":"Beyond the Pale","short":"Beyond the Pale","description":"Soft taupe, misty grey and cream sit alongside brass and natural materials.","image":"../assets/study10-beyond-the-pale-01.jpg","alt":"Beyond the Pale project photograph","meta":[["Neighborhood","Castle Pines"],["Focus","Quiet texture"]],"accent":"#edcfaa","panel":"#504840","tag":"Work / Quiet texture","testimonial":"From the very beginning, their design expertise stood out.","attribution":"Lewis Poynter · Google review"},
-            {"title":"Midcentury Globetrotter","short":"Midcentury Globetrotter","description":"Clean midcentury shapes meet warm wood, black accents and pieces collected on travels.","image":"../assets/study10-midcentury-globetrotter-01.jpg","alt":"Midcentury Globetrotter project photograph","meta":[["Neighborhood","Wash Park"],["Focus","Collected modernism"]],"accent":"#eec29c","panel":"#37353a","tag":"Work / Collected modernism","testimonial":"Their team is exceptionally organized, communicative, passionate and dedicated to their craft.","attribution":"Bryony Brandt · Google review"},
+            {"title":"Midcentury Globetrotter","short":"Midcentury Globetrotter","description":"Clean midcentury shapes meet warm wood, black accents and pieces collected on travels.","image":"../assets/study10-midcentury-globetrotter-01.jpg","alt":"Midcentury Globetrotter project photograph","meta":[["Neighborhood","Wash Park"],["Focus","Collected modernism"]],"accent":"#bcaed0","panel":"#37353a","tag":"Work / Collected modernism","testimonial":"Their team is exceptionally organized, communicative, passionate and dedicated to their craft.","attribution":"Bryony Brandt · Google review"},
             {"title":"In the Studio","short":"In the Studio","description":"The Rivington Marx workspace puts the firm’s approach on display.","image":"../assets/study10-in-the-studio-01.jpg","alt":"In the Studio project photograph","meta":[["Neighborhood","Speer Neighborhood"],["Focus","Studio interiors"]],"accent":"#e7b993","panel":"#3b3029","tag":"Work / Studio interiors","testimonial":"Troy is so easy to work with.","attribution":"Bryson Clark · Google review"},
             {"title":"East Meets Rest","short":"East Meets Rest","description":"Warm neutrals, deep blues and brass set the tone.","image":"../assets/study10-east-meets-rest-01.jpg","alt":"East Meets Rest project photograph","meta":[["Neighborhood","Buffalo Ridge Estates in Castle Pines"],["Focus","Layered furnishings"]],"accent":"#b1cfdf","panel":"#25394b","tag":"Work / Layered furnishings","testimonial":"From start to finish, a seamless process.","attribution":"Nick Firth · Google review"},
-            {"title":"Midwinter Muse","short":"Midwinter Muse","description":"Saturated red trees, candlelight, antiques and garlands dress the Mayfair home for winter evenings.","image":"../assets/study10-midwinter-muse-01.jpg","alt":"Midwinter Muse project photograph","meta":[["Neighborhood","Mayfair"],["Focus","Seasonal styling"]],"accent":"#f0ac9b","panel":"#4e282b","tag":"Work / Seasonal styling","testimonial":"The entire team is competent, diligent and easy to work with.","attribution":"Garrett Smith · Google review"},
-            {"title":"The Nile Nocturne","short":"The Nile Nocturne","description":"A richly layered bedroom suite inspired by the romance and intrigue of 1940s Cairo.","image":"../assets/study10-the-nile-nocturne-01.jpg","alt":"The Nile Nocturne project photograph","meta":[["Neighborhood","To be confirmed"],["Focus","Colour and atmosphere"]],"accent":"#f1ad8b","panel":"#442827","tag":"Work / Colour and atmosphere","testimonial":"From the very beginning, their design expertise stood out.","attribution":"Lewis Poynter · Google review"}
+            {"title":"Midwinter Muse","short":"Midwinter Muse","description":"Saturated red trees, candlelight, antiques and garlands dress the Mayfair home for winter evenings.","image":"../assets/study10-midwinter-muse-01.jpg","alt":"Midwinter Muse project photograph","meta":[["Neighborhood","Mayfair"],["Focus","Seasonal styling"]],"accent":"#d8a7ab","panel":"#4e282b","tag":"Work / Seasonal styling","testimonial":"The entire team is competent, diligent and easy to work with.","attribution":"Garrett Smith · Google review"},
+            {"title":"The Nile Nocturne","short":"The Nile Nocturne","description":"A richly layered bedroom suite inspired by the romance and intrigue of 1940s Cairo.","image":"../assets/study10-the-nile-nocturne-01.jpg","alt":"The Nile Nocturne project photograph","meta":[["Neighborhood","To be confirmed"],["Focus","Colour and atmosphere"]],"accent":"#d4acaa","panel":"#442827","tag":"Work / Colour and atmosphere","testimonial":"From the very beginning, their design expertise stood out.","attribution":"Lewis Poynter · Google review"}
           ]
         },
-        point: {
-          label: 'Point of view',
+        about: {
+          label: 'About',
           entries: [
-            { title: "The most memorable rooms feel as though they could belong to <em>no one else.</em>", editorial: true, short: 'Character', description: 'We begin with the life that will unfold inside a room. The result is layered rather than styled, expressive rather than expected.', image: '../assets/collected-living.jpg', second: '../assets/portrait-vignette.jpg', alt: 'Collected living room and portrait vignette', meta: [['Principle','Personal first'],['Method','Layer + edit']], accent: '#94613f', tag: 'Point of view / 01', testimonial: "Their design taste and understanding of space planning is everything I wanted and more.", attribution: "Gina Lloyd · Google review" },
-            { title: 'The whole and the <em>telling detail.</em>', short: 'Craft', description: 'Architecture sets the rhythm; materials, objects and light make it intimate.', image: '../assets/stone-kitchen.jpg', second: '../assets/tailored-bar.jpg', alt: 'Stone kitchen and tailored bar detail', meta: [['Principle','Big idea, fine detail'],['Method','Resolve + refine']], accent: '#706554', tag: 'Point of view / 02', testimonial: "Their team is exceptionally organized, communicative, passionate and dedicated to their craft.", attribution: "Bryony Brandt · Google review" },
-            { title: 'A little tension makes it <em>memorable.</em>', short: 'Contrast', description: 'Tailored lines meet unexpected art, deep colour and objects with a point of view.', image: '../assets/blue-salon.jpg', second: '../assets/black-bath.jpg', alt: 'Blue salon and dark art-filled room', meta: [['Principle','Restraint + surprise'],['Method','Contrast + balance']], accent: '#3f5870', tag: 'Point of view / 03', testimonial: "In a point and click design world, Rivington Marx goes beyond expectation and revolutionizes spaces with intriguing design and captivating conversation areas.", attribution: "Lance Frey · Google review" }
+            {
+              "title": "About the Rivington Marx Team",
+              "subtitle": "Every decision blends creativity, logic, and wonder",
+              "paragraphs": [
+                "Founded in Denver, Rivington Marx Interiors is a nationally recognized boutique <a href=\"https://rivingtonmarx.com/services/interior-architectural-design/\">interior architecture and design firm</a>. Our skilled team of award-winning professionals provides unmatched residential <a href=\"https://rivingtonmarx.com/services/\">design services</a> locally and nationwide.",
+                "Unlike some other interior designers, Rivington Marx Interiors looks beyond common retail offerings, providing our clients with pieces not to be found in local chains or (<i>gasp!</i>) in your neighbor’s home. If you are looking for a design team who avoids trends in favor of designing something newly iconic, Rivington Marx Interiors is for you.",
+                { "quote": "In every project we have one goal in mind: creating something unexpected, awe-inspiring, and deeply personal." },
+                "Dedicated to timeless home design, <a href=\"https://rivingtonmarx.com/projects/\">we create indelible interior spaces</a> that blend bespoke and avant-garde styles with classical and modern inspirations. Our refined approach incorporates your personal preferences into an elevated design that complements your lifestyle, resulting in a well-appointed home that is distinctly your own."
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": "../assets/study10-the-pink-pony-01.jpg",
+              "alt": "Blue Chinoiserie bar cabinet with a round gold table in a blue room."
+            },
+            {
+              "title": "<span class=\"about-first-name\">Troy</span> Rivington",
+              "subtitle": "Principal | Chief Creative Officer | Dream Maker",
+              "paragraphs": [
+                "Troy is the co-founder of Rivington Marx Interiors and brings decades of experience in interior design and unique home decor to the firm. Troy’s dedication to excellence and client satisfaction has established him as a respected figure in the interior design community.",
+                { "quote": "Clients trust us with their sacred spaces. We honor that trust by ensuring every decision we make blends creativity, logic, and wonder." },
+                "Before founding Rivington Marx Interiors, Troy was a business owner and entrepreneur and led design projects of all sizes for a prominent Colorado firm as creative director, earning industry awards and collaborating on notable projects such as the reimagining of a historic Curtis Park mansion in Denver, which was prominently featured in <a href=\"https://luxesource.com/article/historic-home-renovation-denver-andrea-schumacher\"><em>LUXE</em> magazine</a>.",
+                "At Rivington Marx Interiors, Troy leads the creative vision of interior design projects, ensuring each one reflects his commitment to innovative and sophisticated design. Clients especially value his ability to seamlessly blend modern aesthetics with timeless, storied elements, delivering beautiful spaces that are both functional and captivating."
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": "../assets/study10-about-troy-rivington.jpg",
+              "alt": "Troy Rivington, Denver interior designer, sitting in a chair.",
+              "second": "../assets/study10-parlors-power-18.jpg",
+              "secondAlt": "Dining room at Parlors & Power."
+            },
+            {
+              "title": "<span class=\"about-first-name\">Chandra</span> Marx",
+              "subtitle": "Principal | Chief Executive Officer | Focus Keeper",
+              "paragraphs": [
+                "As co-founder of Rivington Marx Interiors, Chandra provides years of expertise and passion to her role. She ensures each project meets the highest standards of quality and service, with a sharp focus on client satisfaction, operational efficiency, and relationship-building.",
+                { "quote": "The foundation of great interior design firms is a well-managed and thoughtfully-organized system of support for clients and design teams." },
+                "After graduating from the University of Colorado Boulder, Chandra found early success in leadership roles within national corporations. She spent 12 years managing operations across seven offices in three states and honed her expertise in scaling businesses and fostering client relationships.",
+                "Chandra later transitioned to the interior design world, where she’s been for more than 10 years, playing a pivotal role in business growth and client relations. Chandra’s meticulous approach to planning showcases her deep understanding of interior design operations and Rivington Marx Interiors’ commitment to excellence."
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": "../assets/study10-about-chandra-marx.jpg",
+              "alt": "Chandra Marx, luxury interior design firm executive, sitting in a chair.",
+              "second": "../assets/study10-parlors-power-06.jpg",
+              "secondAlt": "Interior at Parlors & Power."
+            },
+            {
+              "title": "<span class=\"about-first-name\">Annie</span> Martin",
+              "subtitle": "Partner | Director of Interior Architecture | Style Bringer",
+              "paragraphs": [
+                "Annie is a visionary designer whose holistic approach is expertly complemented by her attention to detail. Her expertise spans the entire design process—from architectural planning to finishing touches—with a focus on fostering connection and expressing individuality through design.",
+                { "quote": "The transformative power of design can improve daily life, create emotional connections, and turn visions into reality." },
+                "Annie earned her bachelor’s degree in residential interior design from the University of Georgia. Before joining the Rivington Marx design team, she worked on luxury home projects alongside renowned architects and designers in Atlanta, where she mastered the intricacies of ground-up project management and construction.",
+                "Annie is known for her meticulous attention to detail, and she views her work as both an honor and a responsibility. Annie’s ability to conceptualize and execute designs makes her a trusted partner for clients looking to elevate their space."
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": "../assets/study10-about-annie-martin.jpg",
+              "alt": "Annie Martin, Denver interior designer, standing in a doorway in front of an opulent room.",
+              "second": "../assets/study10-beyond-the-pale-03.jpg",
+              "secondAlt": "Interior at Beyond the Pale."
+            },
+            {
+              "title": "<span class=\"about-first-name\">Eric</span> Knuth",
+              "subtitle": "Partner | Director of Operations | Canvas Creator",
+              "paragraphs": [
+                "Eric’s role as the director of operations at Rivington Marx Interiors helps bridge the gap between concept and reality, and his extensive experience ensures our design team has a perfect canvas on which to showcase our designs. Clients feel confident knowing that Eric considers their homes cherished spaces and that every part of a project is carefully considered before a single hammer swings or a paint brush touches a wall.",
+                { "quote": "Carefully planned and executed construction creates the space in which brilliant interior designs come to life." },
+                "A true Colorado native, Eric’s enthusiasm for working with his hands began early in life. He spent his younger years in rural Douglas County, developing his talents on construction projects alongside his father and brother. Today, Eric upholds the highest quality standards for our clients and projects."
+              ],
+              "meta": [],
+              "accent": "#a62a20",
+              "image": "../assets/study10-about-eric-knuth.jpg",
+              "alt": "Eric Knuth, Denver interior designer, standing behind a table with construction and architectural materials.",
+              "second": "../assets/study10-parlors-power-05.jpg",
+              "secondAlt": "Living room at Parlors & Power."
+            }
           ]
         },
         approach: {
@@ -822,22 +937,22 @@
         contact: {
           label: 'Begin a project',
           entries: [
-            { title: 'Make it <em>unmistakably yours.</em>', short: 'Begin a Project', description: 'A conversation is the first step toward a home with character, clarity and a life of its own.', image: '../assets/gold-dining.jpg', alt: 'Atmospheric gold dining room', meta: [['Studio','Rivington Marx'],['Location','Denver / Nationwide']], accent: '#aa6d3d', tag: 'Contact / New enquiries', contact: true }
+            { title: 'Contact Us', short: '', description: 'A conversation is the first step toward a home with character, clarity and a life of its own.', image: '../assets/gold-dining.jpg', alt: 'Atmospheric gold dining room', meta: [], accent: '#a62a20', tag: 'Contact / New enquiries', contact: true }
           ]
         }
       };
 
       const projectStories = [
-        {"gallery":[["../assets/study10-the-pink-pony-01.jpg","The Pink Pony — photograph 1"],["../assets/study10-the-pink-pony-02.jpg","The Pink Pony — photograph 2"],["../assets/study10-the-pink-pony-03.jpg","The Pink Pony — photograph 3"],["../assets/study10-the-pink-pony-04.jpg","The Pink Pony — photograph 4"],["../assets/study10-the-pink-pony-05.jpg","The Pink Pony — photograph 5"],["../assets/study10-the-pink-pony-06.jpg","The Pink Pony — photograph 6"],["../assets/study10-the-pink-pony-07.jpg","The Pink Pony — photograph 7"],["../assets/study10-the-pink-pony-08.jpg","The Pink Pony — photograph 8"],["../assets/study10-the-pink-pony-09.jpg","The Pink Pony — photograph 9"],["../assets/study10-the-pink-pony-10.jpg","The Pink Pony — photograph 10"],["../assets/study10-the-pink-pony-11.jpg","The Pink Pony — photograph 11"],["../assets/study10-the-pink-pony-12.jpg","The Pink Pony — photograph 12"],["../assets/study10-the-pink-pony-13.jpg","The Pink Pony — photograph 13"],["../assets/study10-the-pink-pony-14.jpg","The Pink Pony — photograph 14"],["../assets/study10-the-pink-pony-15.jpg","The Pink Pony — photograph 15"],["../assets/study10-the-pink-pony-16.jpg","The Pink Pony — photograph 16"]],"chapters":[{"label":"01 / Design concept","title":"The Pink Pony","copy":["The Pink Pony brings personality to a new build through a confident mix of cream, pink, deep blue, soft gray, brass, pattern, and collected pieces. The design moves between calm and dramatic moments, from richly colored rooms to tailored furnishings and playful details, creating a home that feels polished, personal, and anything but expected."]},{"label":"02 / Notes","title":"A closer look","copy":["A dining room composed as theatre, with vivid colour, expressive art and lighting that gives the room a sense of occasion."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","Hilltop"],["Property type","New build, single-family residence"],["Scope","Whole-home design and furnishings, with custom details and expanded kitchen storage."]]}]},
-        {"gallery":[["../assets/study10-tailored-in-stone-01.jpg","Tailored In Stone — photograph 1"],["../assets/study10-tailored-in-stone-02.jpg","Tailored In Stone — photograph 2"],["../assets/study10-tailored-in-stone-03.jpg","Tailored In Stone — photograph 3"],["../assets/study10-tailored-in-stone-04.jpg","Tailored In Stone — photograph 4"],["../assets/study10-tailored-in-stone-05.jpg","Tailored In Stone — photograph 5"],["../assets/study10-tailored-in-stone-06.jpg","Tailored In Stone — photograph 6"],["../assets/study10-tailored-in-stone-07.jpg","Tailored In Stone — photograph 7"],["../assets/study10-tailored-in-stone-08.jpg","Tailored In Stone — photograph 8"],["../assets/study10-tailored-in-stone-09.jpg","Tailored In Stone — photograph 9"],["../assets/study10-tailored-in-stone-10.jpg","Tailored In Stone — photograph 10"],["../assets/study10-tailored-in-stone-11.jpg","Tailored In Stone — photograph 11"],["../assets/study10-tailored-in-stone-12.jpg","Tailored In Stone — photograph 12"],["../assets/study10-tailored-in-stone-13.jpg","Tailored In Stone — photograph 13"],["../assets/study10-tailored-in-stone-14.jpg","Tailored In Stone — photograph 14"],["../assets/study10-tailored-in-stone-15.jpg","Tailored In Stone — photograph 15"]],"chapters":[{"label":"01 / Design concept","title":"Tailored In Stone","copy":["The design concept for this project centered on reconciling a contemporary, minimalist aesthetic with the home’s more traditional architecture. The kitchen cabinetry incorporated a mix of materials across slab-style doors, including bleached walnut, velvet matte laminate, bronze metal, glass, and a plaster hood. Together, these elements introduced warmer, softer finishes within a contemporary application. In the primary bathroom, the soaking tub was clad in slabs of Calacatta Bluette marble. Vintage glass light fixtures were incorporated throughout the home to balance the more contemporary elements."]},{"label":"02 / Notes","title":"A closer look","copy":["Warm light, rounded edges and natural stone soften the precision of the kitchen joinery."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","Cherry Hills Village"],["Property type","Large single-family residence"],["Scope","Full gut renovation with a complete re-configuration of the main floor."]]}]},
-        {"gallery":[["../assets/study10-adventures-in-moodsetting-01.jpg","Adventures in Moodsetting — photograph 1"],["../assets/study10-adventures-in-moodsetting-02.jpg","Adventures in Moodsetting — photograph 2"],["../assets/study10-adventures-in-moodsetting-03.jpg","Adventures in Moodsetting — photograph 3"],["../assets/study10-adventures-in-moodsetting-04.jpg","Adventures in Moodsetting — photograph 4"],["../assets/study10-adventures-in-moodsetting-05.jpg","Adventures in Moodsetting — photograph 5"],["../assets/study10-adventures-in-moodsetting-06.jpg","Adventures in Moodsetting — photograph 6"],["../assets/study10-adventures-in-moodsetting-07.jpg","Adventures in Moodsetting — photograph 7"],["../assets/study10-adventures-in-moodsetting-08.jpg","Adventures in Moodsetting — photograph 8"],["../assets/study10-adventures-in-moodsetting-09.jpg","Adventures in Moodsetting — photograph 9"],["../assets/study10-adventures-in-moodsetting-10.jpg","Adventures in Moodsetting — photograph 10"],["../assets/study10-adventures-in-moodsetting-11.jpg","Adventures in Moodsetting — photograph 11"],["../assets/study10-adventures-in-moodsetting-12.jpg","Adventures in Moodsetting — photograph 12"],["../assets/study10-adventures-in-moodsetting-13.jpg","Adventures in Moodsetting — photograph 13"],["../assets/study10-adventures-in-moodsetting-14.jpg","Adventures in Moodsetting — photograph 14"],["../assets/study10-adventures-in-moodsetting-15.jpg","Adventures in Moodsetting — photograph 15"],["../assets/study10-adventures-in-moodsetting-16.jpg","Adventures in Moodsetting — photograph 16"],["../assets/study10-adventures-in-moodsetting-17.jpg","Adventures in Moodsetting — photograph 17"],["../assets/study10-adventures-in-moodsetting-18.jpg","Adventures in Moodsetting — photograph 18"],["../assets/study10-adventures-in-moodsetting-19.jpg","Adventures in Moodsetting — photograph 19"],["../assets/study10-adventures-in-moodsetting-20.jpg","Adventures in Moodsetting — photograph 20"]],"chapters":[{"label":"01 / Design concept","title":"Adventures in Moodsetting","copy":["Adventures in Moodsetting honors the character of a 1939 Tudor while adding a layered, moody, and artful point of view. Deep reds, antique pieces, portrait art, patterned surfaces, and dramatic lighting give the home a collected feel, with each room shaped to support intimate everyday living and memorable evenings with guests."]},{"label":"02 / Notes","title":"A closer look","copy":["Pattern and artwork create rhythm from room to room. Dark architectural lines give the collection a frame."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","Mayfair"],["Property type","Single-family residence"],["Scope","Complete renovation and furnishings, including the kitchen, bathrooms, interior finishes and updates to historic features."]]}]},
-        {"gallery":[["../assets/study10-parlors-power-01.jpg","Parlors &amp; Power — photograph 1"],["../assets/study10-parlors-power-02.jpg","Parlors &amp; Power — photograph 2"],["../assets/study10-parlors-power-03.jpg","Parlors &amp; Power — photograph 3"],["../assets/study10-parlors-power-04.jpg","Parlors &amp; Power — photograph 4"],["../assets/study10-parlors-power-05.jpg","Parlors &amp; Power — photograph 5"],["../assets/study10-parlors-power-06.jpg","Parlors &amp; Power — photograph 6"],["../assets/study10-parlors-power-07.jpg","Parlors &amp; Power — photograph 7"],["../assets/study10-parlors-power-08.jpg","Parlors &amp; Power — photograph 8"],["../assets/study10-parlors-power-09.jpg","Parlors &amp; Power — photograph 9"],["../assets/study10-parlors-power-10.jpg","Parlors &amp; Power — photograph 10"],["../assets/study10-parlors-power-11.jpg","Parlors &amp; Power — photograph 11"],["../assets/study10-parlors-power-12.jpg","Parlors &amp; Power — photograph 12"],["../assets/study10-parlors-power-13.jpg","Parlors &amp; Power — photograph 13"],["../assets/study10-parlors-power-14.jpg","Parlors &amp; Power — photograph 14"],["../assets/study10-parlors-power-15.jpg","Parlors &amp; Power — photograph 15"],["../assets/study10-parlors-power-16.jpg","Parlors &amp; Power — photograph 16"],["../assets/study10-parlors-power-17.jpg","Parlors &amp; Power — photograph 17"],["../assets/study10-parlors-power-18.jpg","Parlors &amp; Power — photograph 18"],["../assets/study10-parlors-power-19.jpg","Parlors &amp; Power — photograph 19"]],"chapters":[{"label":"01 / Design concept","title":"Parlors &amp; Power","copy":["Parlors &amp; Power reimagines an 1880 Second Empire-style residence with bold color, historic character, patterned textiles, dramatic lighting, and a strong mix of vintage and contemporary pieces. Dark trim, stained glass, mural walls, rich finishes, and expressive furnishings give the home a powerful sense of story while still respecting its original architecture."]},{"label":"02 / Notes","title":"A closer look","copy":["Stained glass and dark wood give the rooms a strong architectural frame. Each shift in pattern or finish adds another layer."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","Curtis Park"],["Property type","Historic single-family residence"],["Scope","Complete home renovation and full-service furnishings."]]}]},
-        {"gallery":[["../assets/study10-beyond-the-pale-01.jpg","Beyond the Pale — photograph 1"],["../assets/study10-beyond-the-pale-02.jpg","Beyond the Pale — photograph 2"],["../assets/study10-beyond-the-pale-03.jpg","Beyond the Pale — photograph 3"],["../assets/study10-beyond-the-pale-04.jpg","Beyond the Pale — photograph 4"],["../assets/study10-beyond-the-pale-05.jpg","Beyond the Pale — photograph 5"],["../assets/study10-beyond-the-pale-06.jpg","Beyond the Pale — photograph 6"],["../assets/study10-beyond-the-pale-07.jpg","Beyond the Pale — photograph 7"],["../assets/study10-beyond-the-pale-08.jpg","Beyond the Pale — photograph 8"],["../assets/study10-beyond-the-pale-09.jpg","Beyond the Pale — photograph 9"],["../assets/study10-beyond-the-pale-10.jpg","Beyond the Pale — photograph 10"],["../assets/study10-beyond-the-pale-11.jpg","Beyond the Pale — photograph 11"],["../assets/study10-beyond-the-pale-12.jpg","Beyond the Pale — photograph 12"],["../assets/study10-beyond-the-pale-13.jpg","Beyond the Pale — photograph 13"],["../assets/study10-beyond-the-pale-14.jpg","Beyond the Pale — photograph 14"],["../assets/study10-beyond-the-pale-15.jpg","Beyond the Pale — photograph 15"]],"chapters":[{"label":"01 / Design concept","title":"Beyond the Pale","copy":["Beyond the Pale was designed as a calm, textural retreat with soft taupes, misty grays, creamy whites, brass accents, and organic materials throughout. The redesigned flow opens the home for easier living. At the same time, layered fabrics, sculptural details, and refined furnishings create a quiet sense of luxury that feels relaxed, warm, and connected to the Castle Pines setting."]},{"label":"02 / Notes","title":"A closer look","copy":["Soft surfaces and warm light give the rooms definition without interrupting the calm palette."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","Castle Pines"],["Property type","Single-family residence"],["Scope","Full renovation and furnishings, including kitchens and baths, space planning and interior selections."]]}]},
-        {"gallery":[["../assets/study10-midcentury-globetrotter-01.jpg","Midcentury Globetrotter — photograph 1"],["../assets/study10-midcentury-globetrotter-02.jpg","Midcentury Globetrotter — photograph 2"],["../assets/study10-midcentury-globetrotter-03.jpg","Midcentury Globetrotter — photograph 3"],["../assets/study10-midcentury-globetrotter-04.jpg","Midcentury Globetrotter — photograph 4"]],"chapters":[{"label":"01 / Design concept","title":"Midcentury Globetrotter","copy":["Midcentury Globetrotter blends clean midcentury lines with warm wood, black accents, sculptural objects, and collected pieces from around the globe. The design stays edited and refined, allowing the furnishings, art, and travel-inspired details to bring character without overwhelming the home’s calm, modern rhythm."]},{"label":"02 / Notes","title":"A closer look","copy":["Furniture, art and lighting each have a clear silhouette. The details bring a personal rhythm to the room."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","Wash Park"],["Property type","Single-family residence"],["Scope","Interior design completed in multiple phases."]]}]},
-        {"gallery":[["../assets/study10-in-the-studio-01.jpg","In the Studio — photograph 1"],["../assets/study10-in-the-studio-02.jpg","In the Studio — photograph 2"],["../assets/study10-in-the-studio-03.jpg","In the Studio — photograph 3"],["../assets/study10-in-the-studio-04.jpg","In the Studio — photograph 4"],["../assets/study10-in-the-studio-05.jpg","In the Studio — photograph 5"],["../assets/study10-in-the-studio-06.jpg","In the Studio — photograph 6"],["../assets/study10-in-the-studio-07.jpg","In the Studio — photograph 7"],["../assets/study10-in-the-studio-08.jpg","In the Studio — photograph 8"],["../assets/study10-in-the-studio-09.jpg","In the Studio — photograph 9"],["../assets/study10-in-the-studio-10.jpg","In the Studio — photograph 10"],["../assets/study10-in-the-studio-11.jpg","In the Studio — photograph 11"],["../assets/study10-in-the-studio-12.jpg","In the Studio — photograph 12"],["../assets/study10-in-the-studio-13.jpg","In the Studio — photograph 13"],["../assets/study10-in-the-studio-14.jpg","In the Studio — photograph 14"],["../assets/study10-in-the-studio-15.jpg","In the Studio — photograph 15"],["../assets/study10-in-the-studio-16.jpg","In the Studio — photograph 16"],["../assets/study10-in-the-studio-17.jpg","In the Studio — photograph 17"],["../assets/study10-in-the-studio-18.jpg","In the Studio — photograph 18"]],"chapters":[{"label":"01 / Design concept","title":"In the Studio","copy":["In The Studio turns the Rivington Marx workspace into a living expression of the firm’s design point of view. Handwoven wall-coverings, specialty paint finishes, dramatic lighting, vintage pieces, one-of-a-kind objects, and a jewel-box powder room create a studio that feels creative, tactile, and deeply personal."]},{"label":"02 / Notes","title":"A closer look","copy":["Artwork and vintage objects sit beside material samples and working spaces. The studio is designed for both presentation and day-to-day use."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","Speer Neighborhood"],["Property type","Commercial"],["Scope","Complete renovation and furnishings."]]}]},
-        {"gallery":[["../assets/study10-east-meets-rest-01.jpg","East Meets Rest — photograph 1"],["../assets/study10-east-meets-rest-02.jpg","East Meets Rest — photograph 2"],["../assets/study10-east-meets-rest-03.jpg","East Meets Rest — photograph 3"],["../assets/study10-east-meets-rest-04.jpg","East Meets Rest — photograph 4"],["../assets/study10-east-meets-rest-05.jpg","East Meets Rest — photograph 5"]],"chapters":[{"label":"01 / Design concept","title":"East Meets Rest","copy":["East Meets Rest creates a calm, collected home with warm neutrals, deep blues, brass, embroidered drapery, porcelain accents, and Asian-inspired pieces. A brass cocktail table, blue seating, vintage dining chairs, and a gilt-wood Buddha statue bring balance between serenity and visual interest, giving the home a polished global feel."]},{"label":"02 / Notes","title":"A closer look","copy":["Prints repeat without matching exactly. Warm wood and brass offer a counterpoint to the blue upholstery."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","Buffalo Ridge Estates in Castle Pines"],["Property type","Single-family residence"],["Scope","Complete home renovation and furnishings."]]}]},
-        {"gallery":[["../assets/study10-midwinter-muse-01.jpg","Midwinter Muse — photograph 1"],["../assets/study10-midwinter-muse-02.jpg","Midwinter Muse — photograph 2"],["../assets/study10-midwinter-muse-03.jpg","Midwinter Muse — photograph 3"],["../assets/study10-midwinter-muse-04.jpg","Midwinter Muse — photograph 4"],["../assets/study10-midwinter-muse-05.jpg","Midwinter Muse — photograph 5"],["../assets/study10-midwinter-muse-06.jpg","Midwinter Muse — photograph 6"],["../assets/study10-midwinter-muse-07.jpg","Midwinter Muse — photograph 7"],["../assets/study10-midwinter-muse-08.jpg","Midwinter Muse — photograph 8"],["../assets/study10-midwinter-muse-09.jpg","Midwinter Muse — photograph 9"],["../assets/study10-midwinter-muse-10.jpg","Midwinter Muse — photograph 10"],["../assets/study10-midwinter-muse-11.jpg","Midwinter Muse — photograph 11"],["../assets/study10-midwinter-muse-12.jpg","Midwinter Muse — photograph 12"],["../assets/study10-midwinter-muse-13.jpg","Midwinter Muse — photograph 13"],["../assets/study10-midwinter-muse-14.jpg","Midwinter Muse — photograph 14"]],"chapters":[{"label":"01 / Design concept","title":"Midwinter Muse","copy":["The Mayfair home takes on a richer holiday palette through deep red trees, candlelight, garlands and antiques. The seasonal additions sit among the existing patterns and furnishings, creating the atmosphere of a winter evening.","The bar has a quieter character. Pine, eucalyptus and glass icicles offer a cooler, lighter counterpart to the saturated red and dramatic styling in the adjoining rooms."]},{"label":"02 / Notes","title":"A closer look","copy":["The rooms change after dark. Candlelight picks out the ornament, while greenery softens the edges of the rooms."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","Mayfair"],["Property type","Single-family residence"],["Scope","Seasonal styling and holiday design for an existing full-home interior."]]}]},
-        {"gallery":[["../assets/study10-the-nile-nocturne-01.jpg","The Nile Nocturne — photograph 1"],["../assets/study10-the-nile-nocturne-02.jpg","The Nile Nocturne — photograph 2"],["../assets/study10-the-nile-nocturne-03.jpg","The Nile Nocturne — photograph 3"],["../assets/study10-the-nile-nocturne-04.jpg","The Nile Nocturne — photograph 4"],["../assets/study10-the-nile-nocturne-05.jpg","The Nile Nocturne — photograph 5"],["../assets/study10-the-nile-nocturne-06.jpg","The Nile Nocturne — photograph 6"],["../assets/study10-the-nile-nocturne-07.jpg","The Nile Nocturne — photograph 7"],["../assets/study10-the-nile-nocturne-08.jpg","The Nile Nocturne — photograph 8"],["../assets/study10-the-nile-nocturne-09.jpg","The Nile Nocturne — photograph 9"],["../assets/study10-the-nile-nocturne-10.jpg","The Nile Nocturne — photograph 10"],["../assets/study10-the-nile-nocturne-11.jpg","The Nile Nocturne — photograph 11"],["../assets/study10-the-nile-nocturne-12.jpg","The Nile Nocturne — photograph 12"],["../assets/study10-the-nile-nocturne-13.jpg","The Nile Nocturne — photograph 13"],["../assets/study10-the-nile-nocturne-14.jpg","The Nile Nocturne — photograph 14"],["../assets/study10-the-nile-nocturne-15.jpg","The Nile Nocturne — photograph 15"],["../assets/study10-the-nile-nocturne-16.jpg","The Nile Nocturne — photograph 16"]],"chapters":[{"label":"01 / Design concept","title":"The Nile Nocturne","copy":["Designed by Troy Rivington of Rivington Marx Interiors, The Nile Nocturne is a richly layered bedroom suite inspired by the romance and intrigue of 1940s Cairo. Blending French Art Deco, Egyptian Revival, and English aristocratic influences, the space features custom Schumacher Chinoiserie wallcoverings, a laser-etched suede ceiling by Perennials, dark sisal carpeting, and century-old Egyptian rugs. Seven sculptural brass chandeliers, an Artistic Tile fireplace, antique carved-ivory Chinese panels, and curated artwork contribute to the room&#x27;s sophisticated, collected aesthetic.","The furnishings combine antique and contemporary pieces, including a distressed chocolate leather bed by Vanguard, an oxblood dresser and bistro table by Made Goods, and upholstered furniture featuring Schumacher and Romo fabrics with Samuel &amp; Sons trims. An antique griffin-carved console, vintage sconces, sculptural accessories, and international textiles complete the design, creating an atmospheric retreat that celebrates craftsmanship, history, and the art of collecting."]},{"label":"02 / Notes","title":"A closer look","copy":["Oxblood velvet and dark floral walls set the tone. Warm light picks out the brass and catches the folds of the curtains."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","To be confirmed"],["Property type","Bedroom suite · draft"],["Scope","Bedroom suite interiors and furnishings · draft"]]}]}
+        {"gallery":[["../assets/study10-the-pink-pony-01.jpg","The Pink Pony — photograph 1"],["../assets/study10-the-pink-pony-02.jpg","The Pink Pony — photograph 2"],["../assets/study10-the-pink-pony-03.jpg","The Pink Pony — photograph 3"],["../assets/study10-the-pink-pony-04.jpg","The Pink Pony — photograph 4"],["../assets/study10-the-pink-pony-05.jpg","The Pink Pony — photograph 5"],["../assets/study10-the-pink-pony-06.jpg","The Pink Pony — photograph 6"],["../assets/study10-the-pink-pony-07.jpg","The Pink Pony — photograph 7"],["../assets/study10-the-pink-pony-08.jpg","The Pink Pony — photograph 8"],["../assets/study10-the-pink-pony-09.jpg","The Pink Pony — photograph 9"],["../assets/study10-the-pink-pony-10.jpg","The Pink Pony — photograph 10"],["../assets/study10-the-pink-pony-11.jpg","The Pink Pony — photograph 11"],["../assets/study10-the-pink-pony-12.jpg","The Pink Pony — photograph 12"],["../assets/study10-the-pink-pony-13.jpg","The Pink Pony — photograph 13"],["../assets/study10-the-pink-pony-14.jpg","The Pink Pony — photograph 14"],["../assets/study10-the-pink-pony-15.jpg","The Pink Pony — photograph 15"],["../assets/study10-the-pink-pony-16.jpg","The Pink Pony — photograph 16"]],"title":"The Pink Pony","location":"Denver, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Hilltop"],["Property Type:","New Build, Single-Family Residence"],["SCOPE:","Whole-home interior design and full-service furnishings for a new build residence, including added color, custom character, expanded kitchen storage, and a more distinctive interior direction."]],"conceptLabel":"Design Concept:","concept":["The Pink Pony brings personality to a new build through a confident mix of cream, pink, deep blue, soft gray, brass, pattern, and collected pieces. The design moves between calm and dramatic moments, from richly colored rooms to tailored furnishings and playful details, creating a home that feels polished, personal, and anything but expected."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-tailored-in-stone-01.jpg","Tailored In Stone — photograph 1"],["../assets/study10-tailored-in-stone-02.jpg","Tailored In Stone — photograph 2"],["../assets/study10-tailored-in-stone-03.jpg","Tailored In Stone — photograph 3"],["../assets/study10-tailored-in-stone-04.jpg","Tailored In Stone — photograph 4"],["../assets/study10-tailored-in-stone-05.jpg","Tailored In Stone — photograph 5"],["../assets/study10-tailored-in-stone-06.jpg","Tailored In Stone — photograph 6"],["../assets/study10-tailored-in-stone-07.jpg","Tailored In Stone — photograph 7"],["../assets/study10-tailored-in-stone-08.jpg","Tailored In Stone — photograph 8"],["../assets/study10-tailored-in-stone-09.jpg","Tailored In Stone — photograph 9"],["../assets/study10-tailored-in-stone-10.jpg","Tailored In Stone — photograph 10"],["../assets/study10-tailored-in-stone-11.jpg","Tailored In Stone — photograph 11"],["../assets/study10-tailored-in-stone-12.jpg","Tailored In Stone — photograph 12"],["../assets/study10-tailored-in-stone-13.jpg","Tailored In Stone — photograph 13"],["../assets/study10-tailored-in-stone-14.jpg","Tailored In Stone — photograph 14"],["../assets/study10-tailored-in-stone-15.jpg","Tailored In Stone — photograph 15"]],"title":"Tailored In Stone","location":"Cherry Hills Village","photographer":"Photographer: Eric Lucero Photography","facts":[["NEIGHBORHOOD:","Cherry Hills Village"],["Property Type:","Large single-family residence"],["SCOPE:","Full gut renovation with a complete re-configuration of the main floor"]],"conceptLabel":"Design Concept:","concept":["The design concept for this project centered on reconciling a contemporary, minimalist aesthetic with the home’s more traditional architecture. The kitchen cabinetry incorporated a mix of materials across slab-style doors, including bleached walnut, velvet matte laminate, bronze metal, glass, and a plaster hood. Together, these elements introduced warmer, softer finishes within a contemporary application. In the primary bathroom, the soaking tub was clad in slabs of Calacatta Bluette marble. Vintage glass light fixtures were incorporated throughout the home to balance the more contemporary elements."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-adventures-in-moodsetting-01.jpg","Adventures in Moodsetting — photograph 1"],["../assets/study10-adventures-in-moodsetting-02.jpg","Adventures in Moodsetting — photograph 2"],["../assets/study10-adventures-in-moodsetting-03.jpg","Adventures in Moodsetting — photograph 3"],["../assets/study10-adventures-in-moodsetting-04.jpg","Adventures in Moodsetting — photograph 4"],["../assets/study10-adventures-in-moodsetting-05.jpg","Adventures in Moodsetting — photograph 5"],["../assets/study10-adventures-in-moodsetting-06.jpg","Adventures in Moodsetting — photograph 6"],["../assets/study10-adventures-in-moodsetting-07.jpg","Adventures in Moodsetting — photograph 7"],["../assets/study10-adventures-in-moodsetting-08.jpg","Adventures in Moodsetting — photograph 8"],["../assets/study10-adventures-in-moodsetting-09.jpg","Adventures in Moodsetting — photograph 9"],["../assets/study10-adventures-in-moodsetting-10.jpg","Adventures in Moodsetting — photograph 10"],["../assets/study10-adventures-in-moodsetting-11.jpg","Adventures in Moodsetting — photograph 11"],["../assets/study10-adventures-in-moodsetting-12.jpg","Adventures in Moodsetting — photograph 12"],["../assets/study10-adventures-in-moodsetting-13.jpg","Adventures in Moodsetting — photograph 13"],["../assets/study10-adventures-in-moodsetting-14.jpg","Adventures in Moodsetting — photograph 14"],["../assets/study10-adventures-in-moodsetting-15.jpg","Adventures in Moodsetting — photograph 15"],["../assets/study10-adventures-in-moodsetting-16.jpg","Adventures in Moodsetting — photograph 16"],["../assets/study10-adventures-in-moodsetting-17.jpg","Adventures in Moodsetting — photograph 17"],["../assets/study10-adventures-in-moodsetting-18.jpg","Adventures in Moodsetting — photograph 18"],["../assets/study10-adventures-in-moodsetting-19.jpg","Adventures in Moodsetting — photograph 19"],["../assets/study10-adventures-in-moodsetting-20.jpg","Adventures in Moodsetting — photograph 20"]],"title":"Adventures in Moodsetting","location":"Denver, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Mayfair"],["Property Type:","Single-Family Residence"],["SCOPE:","Complete renovation and full-service furnishings, including the kitchen, baths, interior selections, and historic design updates."]],"conceptLabel":"Design Concept:","concept":["Adventures in Moodsetting honors the character of a 1939 Tudor while adding a layered, moody, and artful point of view. Deep reds, antique pieces, portrait art, patterned surfaces, and dramatic lighting give the home a collected feel, with each room shaped to support intimate everyday living and memorable evenings with guests."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-parlors-power-01.jpg","Parlors &amp; Power — photograph 1"],["../assets/study10-parlors-power-02.jpg","Parlors &amp; Power — photograph 2"],["../assets/study10-parlors-power-03.jpg","Parlors &amp; Power — photograph 3"],["../assets/study10-parlors-power-04.jpg","Parlors &amp; Power — photograph 4"],["../assets/study10-parlors-power-05.jpg","Parlors &amp; Power — photograph 5"],["../assets/study10-parlors-power-06.jpg","Parlors &amp; Power — photograph 6"],["../assets/study10-parlors-power-07.jpg","Parlors &amp; Power — photograph 7"],["../assets/study10-parlors-power-08.jpg","Parlors &amp; Power — photograph 8"],["../assets/study10-parlors-power-09.jpg","Parlors &amp; Power — photograph 9"],["../assets/study10-parlors-power-10.jpg","Parlors &amp; Power — photograph 10"],["../assets/study10-parlors-power-11.jpg","Parlors &amp; Power — photograph 11"],["../assets/study10-parlors-power-12.jpg","Parlors &amp; Power — photograph 12"],["../assets/study10-parlors-power-13.jpg","Parlors &amp; Power — photograph 13"],["../assets/study10-parlors-power-14.jpg","Parlors &amp; Power — photograph 14"],["../assets/study10-parlors-power-15.jpg","Parlors &amp; Power — photograph 15"],["../assets/study10-parlors-power-16.jpg","Parlors &amp; Power — photograph 16"],["../assets/study10-parlors-power-17.jpg","Parlors &amp; Power — photograph 17"],["../assets/study10-parlors-power-18.jpg","Parlors &amp; Power — photograph 18"],["../assets/study10-parlors-power-19.jpg","Parlors &amp; Power — photograph 19"]],"title":"Parlors &amp; Power","location":"Denver, Colorado","photographer":"Photographer: Emily Minton Redfield","facts":[["NEIGHBORHOOD:","Curtis Park"],["Property Type:","Historic Single Family Residence"],["SCOPE:","Complete home renovation and full-service furnishings"]],"conceptLabel":"Design Concept:","concept":["Parlors &amp; Power reimagines an 1880 Second Empire-style residence with bold color, historic character, patterned textiles, dramatic lighting, and a strong mix of vintage and contemporary pieces. Dark trim, stained glass, mural walls, rich finishes, and expressive furnishings give the home a powerful sense of story while still respecting its original architecture."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-beyond-the-pale-01.jpg","Beyond the Pale — photograph 1"],["../assets/study10-beyond-the-pale-02.jpg","Beyond the Pale — photograph 2"],["../assets/study10-beyond-the-pale-03.jpg","Beyond the Pale — photograph 3"],["../assets/study10-beyond-the-pale-04.jpg","Beyond the Pale — photograph 4"],["../assets/study10-beyond-the-pale-05.jpg","Beyond the Pale — photograph 5"],["../assets/study10-beyond-the-pale-06.jpg","Beyond the Pale — photograph 6"],["../assets/study10-beyond-the-pale-07.jpg","Beyond the Pale — photograph 7"],["../assets/study10-beyond-the-pale-08.jpg","Beyond the Pale — photograph 8"],["../assets/study10-beyond-the-pale-09.jpg","Beyond the Pale — photograph 9"],["../assets/study10-beyond-the-pale-10.jpg","Beyond the Pale — photograph 10"],["../assets/study10-beyond-the-pale-11.jpg","Beyond the Pale — photograph 11"],["../assets/study10-beyond-the-pale-12.jpg","Beyond the Pale — photograph 12"],["../assets/study10-beyond-the-pale-13.jpg","Beyond the Pale — photograph 13"],["../assets/study10-beyond-the-pale-14.jpg","Beyond the Pale — photograph 14"],["../assets/study10-beyond-the-pale-15.jpg","Beyond the Pale — photograph 15"]],"title":"Beyond the Pale","location":"Castle Pines, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Castle Pines"],["Property Type:","Single-Family Residence"],["SCOPE:","Complete home renovation and full-service furnishings, including the kitchen, baths, space planning, and interior selections."]],"conceptLabel":"Design Concept:","concept":["Beyond the Pale was designed as a calm, textural retreat with soft taupes, misty grays, creamy whites, brass accents, and organic materials throughout. The redesigned flow opens the home for easier living. At the same time, layered fabrics, sculptural details, and refined furnishings create a quiet sense of luxury that feels relaxed, warm, and connected to the Castle Pines setting."],"renovation":"Renovation by: Stone Draft Homes LLC"},
+        {"gallery":[["../assets/study10-midcentury-globetrotter-01.jpg","Midcentury Globetrotter — photograph 1"],["../assets/study10-midcentury-globetrotter-02.jpg","Midcentury Globetrotter — photograph 2"],["../assets/study10-midcentury-globetrotter-03.jpg","Midcentury Globetrotter — photograph 3"],["../assets/study10-midcentury-globetrotter-04.jpg","Midcentury Globetrotter — photograph 4"]],"title":"Midcentury Globetrotter","location":"Denver, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Wash Park"],["Property Type:","Single-Family Residence"],["SCOPE:","Overall Interior Design in a Multi-phased Project"]],"conceptLabel":"Design Concept:","concept":["Midcentury Globetrotter blends clean midcentury lines with warm wood, black accents, sculptural objects, and collected pieces from around the globe. The design stays edited and refined, allowing the furnishings, art, and travel-inspired details to bring character without overwhelming the home’s calm, modern rhythm."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-in-the-studio-01.jpg","In the Studio — photograph 1"],["../assets/study10-in-the-studio-02.jpg","In the Studio — photograph 2"],["../assets/study10-in-the-studio-03.jpg","In the Studio — photograph 3"],["../assets/study10-in-the-studio-04.jpg","In the Studio — photograph 4"],["../assets/study10-in-the-studio-05.jpg","In the Studio — photograph 5"],["../assets/study10-in-the-studio-06.jpg","In the Studio — photograph 6"],["../assets/study10-in-the-studio-07.jpg","In the Studio — photograph 7"],["../assets/study10-in-the-studio-08.jpg","In the Studio — photograph 8"],["../assets/study10-in-the-studio-09.jpg","In the Studio — photograph 9"],["../assets/study10-in-the-studio-10.jpg","In the Studio — photograph 10"],["../assets/study10-in-the-studio-11.jpg","In the Studio — photograph 11"],["../assets/study10-in-the-studio-12.jpg","In the Studio — photograph 12"],["../assets/study10-in-the-studio-13.jpg","In the Studio — photograph 13"],["../assets/study10-in-the-studio-14.jpg","In the Studio — photograph 14"],["../assets/study10-in-the-studio-15.jpg","In the Studio — photograph 15"],["../assets/study10-in-the-studio-16.jpg","In the Studio — photograph 16"],["../assets/study10-in-the-studio-17.jpg","In the Studio — photograph 17"],["../assets/study10-in-the-studio-18.jpg","In the Studio — photograph 18"]],"title":"In the Studio","location":"Denver, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Speer Neighborhood"],["Property Type:","Commercial"],["SCOPE:","Complete Renovation and Furnishings"]],"conceptLabel":"Design Concept:","concept":["In The Studio turns the Rivington Marx workspace into a living expression of the firm’s design point of view. Handwoven wall-coverings, specialty paint finishes, dramatic lighting, vintage pieces, one-of-a-kind objects, and a jewel-box powder room create a studio that feels creative, tactile, and deeply personal."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-east-meets-rest-01.jpg","East Meets Rest — photograph 1"],["../assets/study10-east-meets-rest-02.jpg","East Meets Rest — photograph 2"],["../assets/study10-east-meets-rest-03.jpg","East Meets Rest — photograph 3"],["../assets/study10-east-meets-rest-04.jpg","East Meets Rest — photograph 4"],["../assets/study10-east-meets-rest-05.jpg","East Meets Rest — photograph 5"]],"title":"East Meets Rest","location":"Castle Pines, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Buffalo Ridge Estates in Castle Pines"],["Property Type:","Single-Family Residence"],["SCOPE:","Complete Home Renovation and Furnishings"]],"conceptLabel":"Design Concept:","concept":["East Meets Rest creates a calm, collected home with warm neutrals, deep blues, brass, embroidered drapery, porcelain accents, and Asian-inspired pieces. A brass cocktail table, blue seating, vintage dining chairs, and a gilt-wood Buddha statue bring balance between serenity and visual interest, giving the home a polished global feel."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-midwinter-muse-01.jpg","Midwinter Muse — photograph 1"],["../assets/study10-midwinter-muse-02.jpg","Midwinter Muse — photograph 2"],["../assets/study10-midwinter-muse-03.jpg","Midwinter Muse — photograph 3"],["../assets/study10-midwinter-muse-04.jpg","Midwinter Muse — photograph 4"],["../assets/study10-midwinter-muse-05.jpg","Midwinter Muse — photograph 5"],["../assets/study10-midwinter-muse-06.jpg","Midwinter Muse — photograph 6"],["../assets/study10-midwinter-muse-07.jpg","Midwinter Muse — photograph 7"],["../assets/study10-midwinter-muse-08.jpg","Midwinter Muse — photograph 8"],["../assets/study10-midwinter-muse-09.jpg","Midwinter Muse — photograph 9"],["../assets/study10-midwinter-muse-10.jpg","Midwinter Muse — photograph 10"],["../assets/study10-midwinter-muse-11.jpg","Midwinter Muse — photograph 11"],["../assets/study10-midwinter-muse-12.jpg","Midwinter Muse — photograph 12"],["../assets/study10-midwinter-muse-13.jpg","Midwinter Muse — photograph 13"],["../assets/study10-midwinter-muse-14.jpg","Midwinter Muse — photograph 14"]],"title":"Midwinter Muse","location":"Denver, Colorado","photographer":"Photographer: Tim Williams Photography","facts":[["NEIGHBORHOOD:","Mayfair"],["Property Type:","Single-Family Residence"],["SCOPE:","Seasonal interior styling and holiday design layered into an existing full-home design."]],"conceptLabel":"Design Concept:","concept":["Midwinter Muse gives holiday design a richer mood than the standard red-and-green setup. Deep red trees, candlelight, garland, antique accents, patterned rooms, and dramatic styling make the Mayfair home feel dressed for a winter evening. The bar takes a calmer route with glass icicles, eucalyptus, and pine, which gives the whole project a nice shift in pace."],"renovation":"Renovation done by Rivington Marx"},
+        {"gallery":[["../assets/study10-the-nile-nocturne-01.jpg","The Nile Nocturne — photograph 1"],["../assets/study10-the-nile-nocturne-02.jpg","The Nile Nocturne — photograph 2"],["../assets/study10-the-nile-nocturne-03.jpg","The Nile Nocturne — photograph 3"],["../assets/study10-the-nile-nocturne-04.jpg","The Nile Nocturne — photograph 4"],["../assets/study10-the-nile-nocturne-05.jpg","The Nile Nocturne — photograph 5"],["../assets/study10-the-nile-nocturne-06.jpg","The Nile Nocturne — photograph 6"],["../assets/study10-the-nile-nocturne-07.jpg","The Nile Nocturne — photograph 7"],["../assets/study10-the-nile-nocturne-08.jpg","The Nile Nocturne — photograph 8"],["../assets/study10-the-nile-nocturne-09.jpg","The Nile Nocturne — photograph 9"],["../assets/study10-the-nile-nocturne-10.jpg","The Nile Nocturne — photograph 10"],["../assets/study10-the-nile-nocturne-11.jpg","The Nile Nocturne — photograph 11"],["../assets/study10-the-nile-nocturne-12.jpg","The Nile Nocturne — photograph 12"],["../assets/study10-the-nile-nocturne-13.jpg","The Nile Nocturne — photograph 13"],["../assets/study10-the-nile-nocturne-14.jpg","The Nile Nocturne — photograph 14"],["../assets/study10-the-nile-nocturne-15.jpg","The Nile Nocturne — photograph 15"],["../assets/study10-the-nile-nocturne-16.jpg","The Nile Nocturne — photograph 16"]],"chapters":[{"label":"01 / Design concept","title":"The Nile Nocturne","copy":["Designed by Troy Rivington of Rivington Marx Interiors, The Nile Nocturne is a richly layered bedroom suite inspired by the romance and intrigue of 1940s Cairo. Blending French Art Deco, Egyptian Revival, and English aristocratic influences, the space features custom Schumacher Chinoiserie wallcoverings, a laser-etched suede ceiling by Perennials, dark sisal carpeting, and century-old Egyptian rugs. Seven sculptural brass chandeliers, an Artistic Tile fireplace, antique carved-ivory Chinese panels, and curated artwork contribute to the room&#x27;s sophisticated, collected aesthetic.","The furnishings combine antique and contemporary pieces, including a distressed chocolate leather bed by Vanguard, an oxblood dresser and bistro table by Made Goods, and upholstered furniture featuring Schumacher and Romo fabrics with Samuel &amp; Sons trims. An antique griffin-carved console, vintage sconces, sculptural accessories, and international textiles complete the design, creating an atmospheric retreat that celebrates craftsmanship, history, and the art of collecting."]},{"label":"03 / Project details","title":"Project details","copy":[],"details":[["Neighborhood","To be confirmed"],["Property type","Bedroom suite · draft"],["Scope","Bedroom suite interiors and furnishings · draft"]]}]}
       ];
 
       let activeGroup = 'work';
@@ -850,10 +965,10 @@
       let sectionWheelLock = false;
       let readingWheel;
       const wheelGestureGap = 160;
-      let serviceEdgeScrolls = 0;
-      let serviceEdgeScrollStart = 0;
-      const serviceScrollsToChangeSlide = 10;
-      const serviceEdgeScrollDuration = 350;
+      let copyEdgeScrolls = 0;
+      let copyEdgeScrollStartedAt = 0;
+      const copyScrollsToChangeSlide = 10;
+      const copyEdgeScrollDuration = 350;
 
       const root = document.documentElement;
       const site = document.querySelector('.site');
@@ -927,7 +1042,7 @@
       let galleryWheelLock = false;
 
       const pad = (value) => String(value).padStart(2, '0');
-      const horizontalCopyGroups = new Set(['work', 'point', 'approach', 'studio', 'intro', 'services']);
+      const horizontalCopyGroups = new Set(['work', 'about', 'approach', 'studio', 'intro', 'services']);
       const studioEntries = groups.studio.entries;
       const studioPhotoGroups = [
         [
@@ -957,6 +1072,22 @@
       const copyTargetX = () => -(activeCopyIndex() * 100);
 
       const copyPanelMarkup = (entry, index) => {
+        if (activeGroup === 'about') {
+          const titleTag = index === 0 ? 'h1' : 'h2';
+          const subtitleTag = index === 0 ? 'h2' : 'p';
+          const paragraphs = entry.paragraphs.map(paragraph => {
+            if (typeof paragraph === 'string') return `<p>${paragraph}</p>`;
+            return `<blockquote class="about-quote">
+              <span class="about-quote__mark" aria-hidden="true">“</span>
+              <p>${paragraph.quote}</p>
+            </blockquote>`;
+          }).join('');
+          return `<section class="copy-panel copy-panel--about" tabindex="0" aria-hidden="${index !== activeCopyIndex()}">
+            <${titleTag} class="title">${entry.title}</${titleTag}>
+            <${subtitleTag} class="about-subtitle">${entry.subtitle}</${subtitleTag}>
+            <div class="about-body">${paragraphs}</div>
+          </section>`;
+        }
         const isService = activeGroup === 'services';
         const serviceBody = entry.serviceBody ? `<div class="service-body">${entry.serviceBody}</div>` : '';
         const heading = entry.editorial
@@ -1005,6 +1136,7 @@
         node.className = 'slide';
         node.dataset.index = index;
         if (entry.second) node.classList.add('slide--diptych');
+        if (activeGroup === 'about') node.classList.add('slide--about');
         if (entry.step) { node.classList.add('slide--step'); node.dataset.step = entry.step; }
         if (entry.contact) node.classList.add('slide--contact');
         const isWork = activeGroup === 'work';
@@ -1014,7 +1146,7 @@
         const firstMedia = entry.texture
           ? '<div class="slide__media slide__media--woven" aria-hidden="true"></div>'
           : `<div class="slide__media"><img src="${entry.image}" alt="${entry.alt}"${entry.contact ? ' draggable="false"' : ''} ${index ? 'loading="lazy"' : ''} decoding="async">${testimonial}</div>`;
-        const secondMedia = entry.second ? `<div class="slide__media"><img src="${entry.second}" alt="" loading="lazy" decoding="async"></div>` : '';
+        const secondMedia = entry.second ? `<div class="slide__media"><img src="${entry.second}" alt="${entry.secondAlt ?? ''}" loading="lazy" decoding="async"></div>` : '';
         const contact = entry.contact ? `<div class="slide__cta"><span>Begin a conversation.</span><a href="./quote.html">Contact the studio <b aria-hidden="true">↗</b></a></div>` : '';
         const overlay = entry.principles ? '<div class="slide__feature" tabindex="0" role="region" aria-label="Design principles" inert><div class="principle-cards">' + entry.principles.map((item, cardIndex) =>
           `<section class="principle-card"><button class="principle-card__toggle" type="button" aria-expanded="false" aria-controls="principle-copy-${cardIndex}"><span class="principle-card__title">${item.title}</span><span class="principle-card__tagline">${item.description}</span><span class="principle-card__icon" aria-hidden="true"></span></button><div class="principle-card__reveal" id="principle-copy-${cardIndex}" inert><div><div class="principle-card__content">${item.content}</div></div></div></section>`
@@ -1065,7 +1197,7 @@
           else {
             title.innerHTML = entry.title;
             description.textContent = entry.description;
-            meta.innerHTML = entry.meta.map(([key, value]) => `<div class="meta__item"><span class="meta__key">${key}</span><span class="meta__value">${value}</span></div>`).join('');
+            meta.innerHTML = entry.contact ? `<ul class="contact-list" aria-label="Contact details"><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 5-8 10-8 10S4 15 4 10a8 8 0 1 1 16 0Z"/><circle cx="12" cy="10" r="2.5"/></svg><a href="https://maps.app.goo.gl/zu8nsJPJ4UFvSqjD6">450 Lincoln Street, Suite 102<br>Denver, CO 80203</a></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg><a href="mailto:hello@rivingtonmarx.com">hello@rivingtonmarx.com</a></li><li><svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 16.4v2.9a2 2 0 0 1-2.2 2A17 17 0 0 1 3 5.2 2 2 0 0 1 5 3h2.9l1.4 4.7-2 1.7a13 13 0 0 0 7.3 7.3l1.7-2z"/></svg><a href="tel:+13032254448">Phone: 303-225-4448</a></li></ul>` : entry.meta.map(([key, value]) => `<div class="meta__item"><span class="meta__key">${key}</span><span class="meta__value">${value}</span></div>`).join('');
           }
           counter.textContent = `${pad(activeIndex + 1)} — ${pad(currentEntries().length)}`;
           progress.style.transform = `scaleX(${(activeIndex + 1) / currentEntries().length})`;
@@ -1097,7 +1229,7 @@
         const target = Math.max(0, Math.min(max, index));
         if (target === activeIndex) return;
         readingWheel = undefined;
-        serviceEdgeScrolls = 0;
+        copyEdgeScrolls = 0;
         activeIndex = target;
         track.style.transform = `translate3d(${targetX()}px,0,0)`;
         updateActiveSlides();
@@ -1110,7 +1242,7 @@
         if (name === activeGroup) { goTo(index); return; }
         clearTimeout(swapTimer);
         readingWheel = undefined;
-        serviceEdgeScrolls = 0;
+        copyEdgeScrolls = 0;
         stage.classList.add('is-swapping');
         copy.classList.add('is-switching');
         copyViewport.classList.add('is-switching');
@@ -1188,9 +1320,26 @@
         projectGalleryTrack.innerHTML = story.gallery.map(([src, alt, width, height], imageIndex) => `<figure class="project-gallery__slide${imageIndex === 0 ? ' is-active' : ''}"><img src="${src}" alt="${alt}" ${width ? `width="${width}" height="${height}"` : ''} ${imageIndex ? 'loading="lazy"' : ''} decoding="async"><span class="project-gallery__shade"></span></figure>`).join('');
       };
 
+      const projectFactsMarkup = details => `<dl class="project-facts">${details.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>`;
       const renderProjectStory = () => {
         const story = projectStories[openProjectIndex];
-        projectStoryTrack.innerHTML = story.chapters.map((chapter, chapterIndex) => `<section class="story-panel"><${chapterIndex ? 'h3' : 'h2'}>${chapter.title}</${chapterIndex ? 'h3' : 'h2'}>${chapter.copy.map(paragraph => `<p>${paragraph}</p>`).join('')}${chapter.details ? `<dl class="project-facts">${chapter.details.map(([label, value]) => `<div><dt>${label}</dt><dd>${value}</dd></div>`).join('')}</dl>` : ''}</section>`).join('');
+        if (story.facts) {
+          projectStoryTrack.innerHTML = `<section class="story-panel">
+            <h2>${story.title}</h2>
+            <div class="project-credits">
+              <p>${story.location}</p>
+              <p>${story.photographer}</p>
+            </div>
+            <h3 class="project-concept-title">${story.conceptLabel}</h3>
+            ${story.concept.map(paragraph => `<p>${paragraph}</p>`).join('')}
+          </section>
+          <section class="story-panel story-panel--facts">
+            ${projectFactsMarkup(story.facts)}
+            <p class="project-renovation">${story.renovation}</p>
+          </section>`;
+          return;
+        }
+        projectStoryTrack.innerHTML = story.chapters.map((chapter, chapterIndex) => `<section class="story-panel"><${chapterIndex ? 'h3' : 'h2'}>${chapter.title}</${chapterIndex ? 'h3' : 'h2'}>${chapter.copy.map(paragraph => `<p>${paragraph}</p>`).join('')}${chapter.details ? projectFactsMarkup(chapter.details) : ''}</section>`).join('');
       };
 
       const updateGallery = (index) => {
@@ -1215,6 +1364,7 @@
 
       const openProject = (index) => {
         openProjectIndex = index;
+        projectView.style.setProperty('--project-accent', groups.work.entries[index].accent);
         galleryIndex = 0;
         renderProjectGallery();
         renderProjectStory();
@@ -1255,7 +1405,7 @@
       galleryNext.addEventListener('click', () => updateGallery(galleryIndex + 1));
       projectGallery.addEventListener('wheel', stepGalleryOnWheel, { passive: false });
       const route = hash => {
-        const routeName = hash.slice(1);
+        const routeName = hash === '#point' ? 'about' : hash.slice(1);
         if (routeName === 'portfolio') {
           enterSite();
           setIndex(true);
@@ -1271,7 +1421,7 @@
           openHomeDestination('services', index);
           return true;
         }
-        const match = /^(intro|services)(?:-(\d+))?$/.exec(routeName);
+        const match = /^(intro|about|services)(?:-(\d+))?$/.exec(routeName);
         if (match) {
           const index = Number(match[2] || 0);
           if (index >= groups[match[1]].entries.length) return false;
@@ -1309,24 +1459,24 @@
         const deltaMode = event.deltaMode;
         const vertical = Math.abs(event.deltaY) >= Math.abs(event.deltaX);
         const delta = vertical ? event.deltaY : event.deltaX;
-        const scrollArea = event.target.closest('.slide__feature, .copy-panel--service');
-        const readingService = vertical && delta !== 0 && scrollArea?.classList.contains('copy-panel--service-detail');
-        if (!readingService) serviceEdgeScrolls = 0;
+        const scrollArea = event.target.closest('.slide__feature, .copy-panel--service, .copy-panel--about');
+        const readingCopy = vertical && delta !== 0 && scrollArea?.matches('.copy-panel--service-detail, .copy-panel--about');
+        if (!readingCopy) copyEdgeScrolls = 0;
         if (vertical && scrollArea) {
           const { scrollTop, scrollHeight, clientHeight } = scrollArea;
           const canScroll = delta < 0 ? scrollTop > 0 : scrollTop + clientHeight < scrollHeight - 1;
-          if (readingService) {
+          if (readingCopy) {
             const direction = Math.sign(delta);
-            if (canScroll || Math.sign(serviceEdgeScrolls) !== direction) serviceEdgeScrolls = 0;
+            if (canScroll || Math.sign(copyEdgeScrolls) !== direction) copyEdgeScrolls = 0;
             if (canScroll) return;
             event.preventDefault();
             if ((deltaMode === WheelEvent.DOM_DELTA_PIXEL && Math.abs(delta) < 8) || sectionWheelLock) return;
-            if (serviceEdgeScrolls === 0) serviceEdgeScrollStart = event.timeStamp;
-            serviceEdgeScrolls += direction;
+            if (copyEdgeScrolls === 0) copyEdgeScrollStartedAt = event.timeStamp;
+            copyEdgeScrolls += direction;
             // A single burst of wheel events can arrive before the reader notices the edge.
-            if (Math.abs(serviceEdgeScrolls) < serviceScrollsToChangeSlide ||
-                event.timeStamp - serviceEdgeScrollStart < serviceEdgeScrollDuration) return;
-            serviceEdgeScrolls = 0;
+            if (Math.abs(copyEdgeScrolls) < copyScrollsToChangeSlide ||
+                event.timeStamp - copyEdgeScrollStartedAt < copyEdgeScrollDuration) return;
+            copyEdgeScrolls = 0;
           }
           const isReading = delta > 0 && scrollArea.classList.contains('has-open-card');
           if (isReading) {
@@ -1345,7 +1495,7 @@
         } else {
           readingWheel = undefined;
         }
-        if (!readingService && Math.abs(delta) < 8) return;
+        if (!readingCopy && Math.abs(delta) < 8) return;
         event.preventDefault();
         if (sectionWheelLock) return;
         sectionWheelLock = true;
