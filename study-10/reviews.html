@@ -334,11 +334,20 @@
   <script>
     (() => {
       const layout = document.querySelector('.review-layout');
-      const servicesMenu = document.querySelector('.services-menu details');
-      document.addEventListener('click', event => {
-        if (!servicesMenu.contains(event.target)) servicesMenu.open = false;
+      const services = document.querySelector('.services-menu');
+      const servicesMenu = services.querySelector('details');
+      services.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') servicesMenu.open = true;
       });
-      servicesMenu.addEventListener('keydown', event => {
+      services.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && !services.querySelector(':focus-visible')) {
+          servicesMenu.open = false;
+        }
+      });
+      document.addEventListener('click', event => {
+        if (!services.contains(event.target)) servicesMenu.open = false;
+      });
+      document.addEventListener('keydown', event => {
         if (event.key !== 'Escape' || !servicesMenu.open) return;
         servicesMenu.open = false;
         servicesMenu.querySelector('summary').focus();

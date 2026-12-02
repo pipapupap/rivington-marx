@@ -993,7 +993,16 @@
       const homeView = document.querySelector('.home-view');
       const homeBrand = document.querySelector('.home-brand');
       const homeLearn = document.querySelector('.home-learn');
-      const servicesMenu = document.querySelector('.services-menu details');
+      const services = document.querySelector('.services-menu');
+      const servicesMenu = services.querySelector('details');
+      services.addEventListener('pointerenter', event => {
+        if (event.pointerType === 'mouse') servicesMenu.open = true;
+      });
+      services.addEventListener('pointerleave', event => {
+        if (event.pointerType === 'mouse' && !services.querySelector(':focus-visible')) {
+          servicesMenu.open = false;
+        }
+      });
       const servicesLink = document.querySelector('.services-menu__link');
       const hideHomeLearn = () => { homeLearn.hidden = true; };
       homeView.addEventListener('pointermove', event => {
@@ -1451,7 +1460,7 @@
         servicesMenu.open = false;
       });
       document.addEventListener('click', event => {
-        if (!servicesMenu.contains(event.target)) servicesMenu.open = false;
+        if (!services.contains(event.target)) servicesMenu.open = false;
       });
       site.addEventListener('wheel', (event) => {
         if (event.ctrlKey || event.target.closest('.services-menu')) return;
