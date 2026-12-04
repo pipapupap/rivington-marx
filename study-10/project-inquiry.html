@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Project Inquiry — Rivington Marx / Study 10</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="./service-detail.css">
+  <link rel="stylesheet" href="./project-inquiry.css">
+</head>
+<body>
+  <aside class="mobile-gate" aria-label="Desktop study notice">
+    <div class="mobile-gate__inner">
+      <div class="mobile-gate__label">Rivington Marx / Study 10</div>
+      <h1>The Project Story is a desktop study.</h1>
+      <p>The mobile experience is intentionally deferred until the selected desktop direction has been approved.</p>
+    </div>
+  </aside>
+  <header class="detail-header inquiry-header">
+    <a class="brand" href="./index.html" aria-label="Rivington Marx — return to homepage"><img class="study-wordmark" src="../assets/study10-rivington-marx-logo-white.png" alt=""></a>
+    <nav id="inquiry-nav" class="stage-nav" aria-label="Study sections">
+      <div class="nav-list">
+        <a class="nav-button" href="./index.html#intro">Home</a>
+        <a class="nav-button" href="./index.html#work">Work</a>
+        <a class="nav-button" href="./index.html#about">About</a>
+        <div class="services-menu"><a class="nav-button services-menu__link" href="./index.html#services">Services</a><details><summary aria-label="Show service pages"><span aria-hidden="true"></span></summary><div class="services-menu__choices"><a href="./index.html#services">All services</a><a href="./interior-design.html">Interior Design</a><a href="./kitchen-design.html">Kitchen Design</a><a href="./bathroom-design.html">Bathroom Design</a><a href="./home-remodeling.html">Home Remodeling</a><a href="./design-build.html">Design Build</a><a href="./architectural-design.html">Architectural Design</a></div></details></div>
+        <a class="nav-button" href="./press.html">Press</a>
+        <a class="nav-button is-active" href="./project-inquiry.html" aria-current="page">Inquiry</a>
+        <a class="nav-button" href="./index.html#contact">Contact</a>
+      </div>
+      <div class="stage-actions">
+        <a class="index-button" href="./index.html#portfolio"><i aria-hidden="true"><span></span><span></span><span></span><span></span></i>Portfolio</a>
+        <a class="quote-button" href="./quote.html">Get a quote</a>
+      </div>
+    </nav>
+  </header>
+  <main class="inquiry-layout" aria-labelledby="inquiry-title">
+    <div class="inquiry-story">
+      <div class="inquiry-copy">
+        <h1 id="inquiry-title">Project Inquiry</h1>
+        <p class="inquiry-intro">Tell us about the space you have in mind and how you’d like it to feel.</p>
+      </div>
+    </div>
+    <div class="inquiry-card">
+      <form id="inquiry-form" aria-labelledby="inquiry-form-title" novalidate>
+        <div class="inquiry-form-intro">
+          <h2 id="inquiry-form-title">Introduce yourself</h2>
+          <p>If you’re reaching out on someone else’s behalf, start with your own name.</p>
+        </div>
+        <label for="full-name">Full Name <span aria-hidden="true">*</span></label>
+        <input id="full-name" name="full-name" type="text" autocomplete="name" placeholder="Jane Smith" required>
+        <div class="inquiry-form-actions">
+          <button class="inquiry-button" type="submit" disabled>Next <span aria-hidden="true">→</span></button>
+        </div>
+        <noscript><p>Enable JavaScript to preview the next screen.</p></noscript>
+      </form>
+
+      <section id="inquiry-preview" aria-labelledby="inquiry-preview-title" hidden>
+        <h2 id="inquiry-preview-title" tabindex="-1">More questions to come</h2>
+        <p>This is the end of the preview. Your name hasn’t been submitted.</p>
+        <button class="inquiry-button" id="inquiry-back" type="button"><span aria-hidden="true">←</span> Back</button>
+      </section>
+    </div>
+  </main>
+  <script src="./service-detail.js" defer></script>
+  <script src="./project-inquiry.js" defer></script>
+</body>
+</html>
