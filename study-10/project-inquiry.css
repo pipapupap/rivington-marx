@@ -49,86 +49,10 @@ body {
   color: var(--cream);
 }
 
-.inquiry-form-intro {
-  margin-bottom: 30px;
-}
-
-.inquiry-form-actions {
-  display: flex;
-  justify-content: flex-end;
-}
-
-.inquiry-card label {
-  display: block;
-  margin-bottom: 5px;
-  font-weight: 600;
-}
-
-.inquiry-card input {
-  display: block;
-  width: 100%;
-  padding: 9px 0;
-  border: 0;
-  border-bottom: 1px solid rgba(242, 239, 230, .56);
-  border-radius: 0;
-  background: transparent;
-  color: inherit;
-  font: 17px/1.4 var(--sans);
-}
-
-.inquiry-card input::placeholder {
-  color: rgba(242, 239, 230, .71);
-}
-
 .inquiry-header :focus-visible,
 .inquiry-card :focus-visible {
   outline: 2px solid currentColor;
   outline-offset: 4px;
-}
-
-.inquiry-button {
-  display: inline-flex;
-  align-items: center;
-  gap: 17px;
-  min-height: 44px;
-  margin-top: 18px;
-  padding: 10px 16px;
-  border: 1px solid var(--paper);
-  background: var(--paper);
-  color: var(--form-background);
-  cursor: pointer;
-  font: 600 12px/1.2 var(--sans);
-  letter-spacing: .12em;
-  text-transform: uppercase;
-}
-
-.inquiry-button:is(:hover, :focus-visible) {
-  background: transparent;
-  color: var(--cream);
-}
-
-.inquiry-button:focus-visible {
-  outline-color: var(--cream);
-}
-
-.inquiry-button:disabled {
-  opacity: .55;
-  cursor: default;
-}
-
-.inquiry-card h2 {
-  margin: 0 0 6px;
-  font: 400 30px/1.1 var(--serif);
-  letter-spacing: -.025em;
-}
-
-.inquiry-card p {
-  margin: 0;
-  font: 17px/1.58 var(--serif);
-}
-
-.inquiry-card noscript p {
-  margin-top: 12px;
 }
 
 @media (min-width: 980px) {

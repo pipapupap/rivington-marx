@@ -111,6 +111,20 @@ img { display: block; width: 100%; }
   height: calc(100svh - var(--header-height)); overflow: clip;
   background: #24241f;
 }
+.detail-gallery__next {
+  position: absolute; z-index: 1; top: 50%; inset-inline-end: clamp(16px, 2vw, 32px);
+  display: grid; place-items: center; width: 46px; height: 46px;
+  transform: translateY(-50%);
+  border: 1px solid rgba(242, 239, 230, .6); border-radius: 50%;
+  background: var(--stage); color: var(--cream);
+  font: 22px/1 var(--sans);
+}
+.detail-gallery__next:is(:hover, :focus-visible) {
+  background: var(--cream); color: var(--ink);
+}
+.detail-gallery__next:focus-visible {
+  outline: 2px solid var(--cream); outline-offset: 3px;
+}
 .detail-gallery__track {
   height: 100%;
   transform: translateY(0);
@@ -167,11 +181,11 @@ img { display: block; width: 100%; }
 }
 .detail-differences h3 { color: var(--accent); font-size: 18px; line-height: 1.28; }
 .detail-body .detail-icon-list { padding: 0; list-style: none; }
-.detail-body .detail-icon-list li { position: relative; padding-inline-start: 25px; }
-.detail-icon-list li::before {
+.detail-body :is(.detail-icon-list, .detail-offerings, .detail-differences) > li { position: relative; padding-inline-start: 25px; }
+.detail-body :is(.detail-icon-list, .detail-offerings, .detail-differences) > li::before {
   content: ""; position: absolute; inset-block-start: .43em; inset-inline-start: 0;
-  width: 13px; height: 13px; background: var(--accent);
-  mask: url("data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAA0AAAANCAQAAADY4iz3AAAACXBIWXMAAAsTAAALEwEAmpwYAAAAcElEQVR42n2QUQ3EIBBEnwSkIAEnnIPWATi6c4QEJHB00mRK2nQ2k93k5f0sOJE2+5BAZ9DvILLxYcxuqxllFAJFZlyAjHSYhgZFpiFN54/E0CS+2s1WpjJms60rTCswrASqgeFOlrkbOF1G4MzLD/9oo0PfBghZngAAAABJRU5ErkJggg==") center / contain no-repeat;
+  width: 13px; height: 13px; background: var(--bullet-color, var(--accent));
+  mask: var(--service-bullet-icon) center / contain no-repeat;
 }
 .detail-body a { color: var(--accent); }
 .detail-body a:hover { text-decoration: underline; text-underline-offset: 3px; }

@@ -1,0 +1,22 @@
+.learn-cursor {
+  position: fixed;
+  z-index: 125;
+  width: 61px;
+  height: 61px;
+  display: grid;
+  place-items: center;
+  padding: 7px;
+  border-radius: 50%;
+  background: var(--paper);
+  color: var(--ink);
+  text-align: center;
+  font: 500 9px/1.15 var(--sans);
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  pointer-events: none;
+  transform: translate(-50%, -50%);
+}
+.learn-cursor[hidden] { display: none; }
+@media (hover: hover) and (pointer: fine) {
+  body [data-learn-cursor].has-learn-cursor { cursor: none; }
+}
